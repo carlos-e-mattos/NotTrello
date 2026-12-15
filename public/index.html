@@ -21,15 +21,18 @@
   </div>
   <div class="search-wrap">
     <span class="search-icon" id="search-icon"></span>
-    <input id="search" type="search" placeholder="Search cards..." autocomplete="off">
+    <input id="search" type="search" placeholder="Search all boards..." autocomplete="off">
     <button type="button" id="search-clear" class="icon-btn" aria-label="Clear search" hidden></button>
     <button type="button" id="filter-btn" class="gb-btn filter-btn">
       <span id="filter-btn-icon"></span>
       <span>Filter</span>
       <span id="filter-badge" class="pill-count" hidden>0</span>
     </button>
+    <div id="search-results" class="search-results" hidden></div>
   </div>
   <div class="global-right">
+    <button type="button" id="mode-btn" class="gb-btn icon-only" title="Toggle light/dark mode" aria-label="Toggle light/dark mode"></button>
+    <button type="button" id="shortcuts-btn" class="gb-btn icon-only" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"></button>
     <button type="button" id="create-btn" class="btn-primary">
       <span id="create-btn-icon"></span>
       <span>Create</span>
@@ -40,9 +43,19 @@
 <div class="board-bar">
   <div class="board-bar-left">
     <h1 id="board-name" contenteditable="true" spellcheck="false"></h1>
+    <div class="view-switcher" role="tablist" aria-label="Board view">
+      <button type="button" class="view-btn active" data-view="board"><span id="view-board-icon"></span><span>Board</span></button>
+      <button type="button" class="view-btn" data-view="table"><span id="view-table-icon"></span><span>Table</span></button>
+      <button type="button" class="view-btn" data-view="calendar"><span id="view-calendar-icon"></span><span>Calendar</span></button>
+    </div>
     <div id="active-filters" class="active-filters" hidden></div>
   </div>
   <div class="board-bar-right">
+    <button type="button" id="automations-btn" class="bb-btn">
+      <span id="automations-btn-icon"></span>
+      <span>Automations</span>
+      <span id="automations-badge" class="pill-count" hidden>0</span>
+    </button>
     <button type="button" id="theme-btn" class="bb-btn">
       <span id="theme-btn-icon"></span>
       <span>Theme</span>

@@ -1,9 +1,13 @@
 import { icon } from "./icons.js";
 import { markdown, fmtBytes, fmtDate, fmtRelative, dueState, parseDueDate } from "./markdown.js";
 import { openPopover, closePopover, confirmPopover, isPopoverOpen } from "./popover.js";
+import { createRichEditor } from "./editor.js";
+import { renderTableView, renderCalendarView } from "./views.js";
+import { openAutomationsPopover } from "./automations.js";
 
 const LAST_BOARD_KEY = "nottrello.lastBoard";
 const LABELS_EXPANDED_KEY = "nottrello.labelsExpanded";
+const COLOR_MODE_KEY = "nottrello.colorMode";
 
 const BOARD_THEMES = [
   { id: "purple", name: "Plum", gradient: "linear-gradient(135deg, #2b1d42 0%, #5e2c64 52%, #763a5c 100%)" },
@@ -35,7 +39,28 @@ let archiveOpen = false;
 let archiveTab = "cards";
 let editingDesc = false;
 let editingCommentId = null;
+let commentComposing = false;
 let viewerState = null;
+let colorMode = localStorage.getItem(COLOR_MODE_KEY) === "light" ? "light" : "dark";
+let currentView = "board";
+let tableSort = { col: "list", dir: "asc" };
+let calendarMonth = new Date();
+let showActivityDetails = true;
+let hoveredCardId = null;
+let itemDrag = null;
+let touchDrag = null;
+
+const globalSearch = {
+  open: false,
+  loading: false,
+  query: "",
+  includeArchived: false,
+  boards: [],
+  tickets: [],
+  activeIndex: -1,
+  seq: 0,
+  timer: null,
+};
 
 const hiddenCheckedChecklists = new Set();
 const expandedAttachments = new Set();
@@ -164,6 +189,17 @@ function applyTheme(theme) {
   document.body.dataset.theme = BOARD_THEMES.some((t) => t.id === theme) ? theme : "purple";
 }
 
+function applyColorMode(mode) {
+  colorMode = mode === "light" ? "light" : "dark";
+  document.body.dataset.mode = colorMode;
+  localStorage.setItem(COLOR_MODE_KEY, colorMode);
+  const btn = $("#mode-btn");
+  if (btn) {
+    btn.replaceChildren(icon(colorMode === "dark" ? "sun" : "moon", 16));
+    btn.title = colorMode === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  }
+}
+
 async function loadBoards(selectId, opts = {}) {
   boards = await api("GET", "/api/boards");
   if (!boards.length) {
@@ -228,6 +264,17 @@ function renderChrome() {
   archBadge.textContent = String(archCount);
   archBadge.hidden = archCount === 0;
 
+  const autoCount = (board?.automations || []).filter((a) => a.enabled).length;
+  const autoBadge = $("#automations-badge");
+  if (autoBadge) {
+    autoBadge.textContent = String(autoCount);
+    autoBadge.hidden = autoCount === 0;
+  }
+
+  document.querySelectorAll(".view-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.view === currentView);
+  });
+
   renderActiveFilterChips();
 }
 
@@ -265,7 +312,38 @@ function renderActiveFilterChips() {
 function render() {
   if (!board) return;
   renderChrome();
-  $("#board").replaceChildren(...board.lists.map(renderList), renderAddList());
+  const boardEl = $("#board");
+  if (currentView === "table") {
+    boardEl.className = "board view-mode";
+    boardEl.replaceChildren(renderTableView({
+      board,
+      filterFn: matchesFilter,
+      labelById,
+      sortState: tableSort,
+      onSort: (col) => {
+        if (tableSort.col === col) tableSort.dir = tableSort.dir === "asc" ? "desc" : "asc";
+        else tableSort = { col, dir: "asc" };
+        render();
+      },
+      onOpenCard: (id) => openCardModal(id),
+      onToggleComplete: (c) => mutate(() => api("PATCH", `/api/tickets/${c.id}`, { completed: !c.completed })),
+    }));
+    return;
+  }
+  if (currentView === "calendar") {
+    boardEl.className = "board view-mode";
+    boardEl.replaceChildren(renderCalendarView({
+      board,
+      filterFn: matchesFilter,
+      labelById,
+      monthDate: calendarMonth,
+      onChangeMonth: (d) => { calendarMonth = d; render(); },
+      onOpenCard: (id) => openCardModal(id),
+    }));
+    return;
+  }
+  boardEl.className = "board";
+  boardEl.replaceChildren(...board.lists.map(renderList), renderAddList());
 }
 
 function renderList(list) {
@@ -387,10 +465,16 @@ function renderCard(card) {
     badges.append(el("span", { className: "badge" + (done === total ? " done" : " plain"), title: "Checklist items" },
       icon("checklist", 13), el("span", { textContent: `${done}/${total}` })));
   }
+  if (card.is_template) {
+    badges.append(el("span", { className: "badge template", title: "Card template" },
+      icon("template", 12), el("span", { textContent: "Template" })));
+  }
 
   const body = el("div", { className: "card-body" }, labelsNode, titleRow, badges.childElementCount ? badges : null);
   const node = el("article", { className: "card" + (card.completed ? " completed" : ""), draggable: true }, coverNode, body);
   node.dataset.id = card.id;
+  node.addEventListener("mouseenter", () => { hoveredCardId = card.id; });
+  node.addEventListener("mouseleave", () => { if (hoveredCardId === card.id) hoveredCardId = null; });
   node.addEventListener("click", () => openCardModal(card.id));
   node.addEventListener("dragstart", (e) => {
     e.stopPropagation();
@@ -400,7 +484,93 @@ function renderCard(card) {
     requestAnimationFrame(() => node.classList.add("dragging"));
   });
   node.addEventListener("dragend", () => { if (drag) { drag = null; render(); } });
+  attachTouchDrag(node, card);
   return node;
+}
+
+function attachTouchDrag(node, card) {
+  let timer = null;
+  let startX = 0;
+  let startY = 0;
+
+  const cleanup = () => {
+    clearTimeout(timer);
+    timer = null;
+    if (touchDrag) {
+      touchDrag.ghost?.remove();
+      touchDrag.source?.classList.remove("dragging");
+      clearMarkers();
+      touchDrag = null;
+    }
+  };
+
+  node.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1 || e.target.closest("button")) return;
+    const t = e.touches[0];
+    startX = t.clientX;
+    startY = t.clientY;
+    timer = setTimeout(() => {
+      const rect = node.getBoundingClientRect();
+      const ghost = node.cloneNode(true);
+      ghost.className = "card touch-drag-ghost";
+      ghost.style.width = `${rect.width}px`;
+      ghost.style.left = `${t.clientX - rect.width / 2}px`;
+      ghost.style.top = `${t.clientY - 24}px`;
+      document.body.append(ghost);
+      node.classList.add("dragging");
+      touchDrag = { id: card.id, source: node, ghost, toList: card.list_id, beforeId: null };
+    }, 240);
+  }, { passive: true });
+
+  node.addEventListener("touchmove", (e) => {
+    const t = e.touches[0];
+    if (!touchDrag) {
+      if (timer && (Math.abs(t.clientX - startX) > 8 || Math.abs(t.clientY - startY) > 8)) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      return;
+    }
+    e.preventDefault();
+    const w = parseFloat(touchDrag.ghost.style.width) || 256;
+    touchDrag.ghost.style.left = `${t.clientX - w / 2}px`;
+    touchDrag.ghost.style.top = `${t.clientY - 24}px`;
+
+    const boardEl = $("#board");
+    const br = boardEl.getBoundingClientRect();
+    if (t.clientX < br.left + 64) boardEl.scrollLeft -= 14;
+    else if (t.clientX > br.right - 64) boardEl.scrollLeft += 14;
+
+    touchDrag.ghost.hidden = true;
+    const els = document.elementsFromPoint(t.clientX, t.clientY);
+    touchDrag.ghost.hidden = false;
+    const listEl = els.find((x) => x.classList?.contains("list") && !x.classList.contains("collapsed"));
+    if (listEl) {
+      const cardsEl = listEl.querySelector(".cards");
+      clearMarkers();
+      const before = [...cardsEl.querySelectorAll(".card:not(.dragging)")].find((c) => {
+        const r = c.getBoundingClientRect();
+        return t.clientY < r.top + r.height / 2;
+      });
+      const marker = el("div", { className: "drop-marker" });
+      before ? cardsEl.insertBefore(marker, before) : cardsEl.append(marker);
+      touchDrag.toList = listEl.dataset.id;
+      touchDrag.beforeId = before ? before.dataset.id : null;
+    }
+  }, { passive: false });
+
+  node.addEventListener("touchend", () => {
+    if (!touchDrag) { clearTimeout(timer); timer = null; return; }
+    const d = touchDrag;
+    cleanup();
+    const target = board.lists.find((l) => l.id === d.toList);
+    if (!target) return;
+    const rest = target.tickets.filter((t) => t.id !== d.id);
+    const idx = d.beforeId ? rest.findIndex((t) => t.id === d.beforeId) : -1;
+    mutate(() => api("PATCH", `/api/tickets/${d.id}`, { list_id: target.id, position: idx >= 0 ? idx : rest.length }));
+  });
+
+  node.addEventListener("touchcancel", cleanup);
 }
 
 function clearMarkers() {
@@ -410,7 +580,16 @@ function clearMarkers() {
 function onListDragOver(e, list, node, cardsEl) {
   if (!drag) return;
   e.preventDefault();
+  const boardEl = $("#board");
+  const br = boardEl.getBoundingClientRect();
+  if (e.clientX < br.left + 72) boardEl.scrollLeft -= 16;
+  else if (e.clientX > br.right - 72) boardEl.scrollLeft += 16;
+
   if (drag.type === "card") {
+    const cr = cardsEl.getBoundingClientRect();
+    if (e.clientY < cr.top + 52) cardsEl.scrollTop -= 14;
+    else if (e.clientY > cr.bottom - 52) cardsEl.scrollTop += 14;
+
     clearMarkers();
     const before = [...cardsEl.querySelectorAll(".card:not(.dragging)")].find((c) => {
       const r = c.getBoundingClientRect();
@@ -468,9 +647,12 @@ function composer({ placeholder, multiline, label, onSubmit, onCancel }) {
 }
 
 function renderAddCard(list) {
+  const templates = board.lists.flatMap((l) => l.tickets).filter((t) => t.is_template);
   const btn = el("button", { type: "button", className: "add-card" }, icon("plus", 15), el("span", { textContent: "Add a card" }));
+  const row = el("div", { className: "list-foot-row" }, btn);
+
   btn.addEventListener("click", () => {
-    btn.replaceWith(composer({
+    row.replaceWith(composer({
       placeholder: "Enter a title for this card...",
       multiline: true,
       label: "Add card",
@@ -481,7 +663,39 @@ function renderAddCard(list) {
       onCancel: render,
     }));
   });
-  return btn;
+
+  if (templates.length) {
+    const tplBtn = el("button", { type: "button", className: "icon-btn list-tpl-btn", title: "Create from template", ariaLabel: "Create from template" }, icon("template", 15));
+    tplBtn.addEventListener("click", () => openUseTemplatePopover(tplBtn, list, templates));
+    row.append(tplBtn);
+  }
+  return row;
+}
+
+function openUseTemplatePopover(anchor, list, templates) {
+  openPopover({
+    anchor,
+    title: "Card templates",
+    width: 288,
+    content: (body) => {
+      const menu = el("div", { className: "menu-list" });
+      for (const tpl of templates) {
+        const b = el("button", { type: "button", className: "menu-item" }, icon("template", 14), el("span", { textContent: tpl.title }));
+        b.addEventListener("click", async () => {
+          closePopover();
+          const created = await api("POST", `/api/tickets/${tpl.id}/duplicate`, {
+            list_id: list.id,
+            title: tpl.title,
+            is_template: false,
+          });
+          await refresh();
+          openCardModal(created.id);
+        });
+        menu.append(b);
+      }
+      body.append(menu);
+    },
+  });
 }
 
 function renderAddList() {
@@ -834,6 +1048,12 @@ function openListMenuPopover(anchor, list) {
         const moveBtn = el("button", { type: "button", className: "menu-item" }, icon("arrowRight", 15), el("span", { textContent: "Move list..." }));
         moveBtn.addEventListener("click", renderMove);
 
+        const copyBtn = el("button", { type: "button", className: "menu-item" }, icon("copy", 15), el("span", { textContent: "Copy list..." }));
+        copyBtn.addEventListener("click", renderCopy);
+
+        const sortBtn = el("button", { type: "button", className: "menu-item" }, icon("sort", 15), el("span", { textContent: "Sort by..." }));
+        sortBtn.addEventListener("click", renderSort);
+
         const archBtn = el("button", { type: "button", className: "menu-item" }, icon("archive", 15), el("span", { textContent: "Archive list" }));
         archBtn.addEventListener("click", async () => {
           closePopover();
@@ -853,8 +1073,50 @@ function openListMenuPopover(anchor, list) {
             onConfirm: () => mutate(() => api("DELETE", `/api/lists/${list.id}`)),
           });
         });
-        menu.append(addBtn, colBtn, moveBtn, el("div", { className: "menu-divider" }), archBtn, delBtn);
+        menu.append(addBtn, colBtn, copyBtn, sortBtn, moveBtn, el("div", { className: "menu-divider" }), archBtn, delBtn);
         body.append(menu);
+      };
+
+      const renderCopy = () => {
+        body.replaceChildren();
+        const inp = el("input", { type: "text", className: "popover-input", value: `${list.name} (copy)` });
+        const createBtn = el("button", { type: "button", className: "btn-primary", textContent: "Create list" });
+        const submit = async () => {
+          const name = inp.value.trim();
+          if (!name) { inp.focus(); return; }
+          closePopover();
+          await mutate(() => api("POST", `/api/lists/${list.id}/copy`, { name }));
+        };
+        createBtn.addEventListener("click", submit);
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+        const backBtn = el("button", { type: "button", className: "btn-subtle", textContent: "Back" });
+        backBtn.addEventListener("click", renderMain);
+        body.append(el("div", { className: "popover-label", textContent: "New list name" }), inp,
+          el("div", { className: "popover-actions" }, createBtn, backBtn));
+        setTimeout(() => { inp.focus(); inp.select(); });
+      };
+
+      const renderSort = () => {
+        body.replaceChildren();
+        const opts = [
+          ["newest", "Date created (newest first)"],
+          ["oldest", "Date created (oldest first)"],
+          ["title_asc", "Card name (A-Z)"],
+          ["title_desc", "Card name (Z-A)"],
+          ["due_asc", "Due date (soonest first)"],
+        ];
+        const menu = el("div", { className: "menu-list" });
+        for (const [by, label] of opts) {
+          const b = el("button", { type: "button", className: "menu-item", textContent: label });
+          b.addEventListener("click", () => {
+            closePopover();
+            mutate(() => api("POST", `/api/lists/${list.id}/sort`, { by }));
+          });
+          menu.append(b);
+        }
+        const backBtn = el("button", { type: "button", className: "btn-subtle", textContent: "Back" });
+        backBtn.addEventListener("click", renderMain);
+        body.append(el("div", { className: "popover-label", textContent: "Sort cards" }), menu, backBtn);
       };
 
       const renderMove = () => {
@@ -963,10 +1225,11 @@ function openCardModal(id, opts = {}) {
   openCardId = id;
   editingDesc = false;
   editingCommentId = null;
+  commentComposing = false;
   if (!opts.skipRoute) setRoute(board.id, id);
   renderChrome();
-  renderCardModal();
   $("#card-modal-backdrop").hidden = false;
+  renderCardModal();
   return true;
 }
 
@@ -976,6 +1239,7 @@ function closeCardModal(opts = {}) {
   openCardId = null;
   editingDesc = false;
   editingCommentId = null;
+  commentComposing = false;
   const backdrop = $("#card-modal-backdrop");
   backdrop.hidden = true;
   backdrop.replaceChildren();
@@ -985,7 +1249,7 @@ function closeCardModal(opts = {}) {
 
 function autosize(t) {
   t.style.height = "auto";
-  t.style.height = t.scrollHeight + "px";
+  if (t.scrollHeight > 0) t.style.height = t.scrollHeight + "px";
 }
 
 function renderCardModal() {
@@ -1034,6 +1298,15 @@ function renderCardModal() {
     archivedBanner = el("div", { className: "archived-banner" },
       el("span", { textContent: "This card is archived." }),
       restoreBtn);
+  }
+
+  let templateBanner = null;
+  if (card.is_template) {
+    const useBtn = el("button", { type: "button", className: "btn-primary", textContent: "Create card from template" });
+    useBtn.addEventListener("click", () => openDuplicateCardPopover(useBtn, card, { fromTemplate: true }));
+    templateBanner = el("div", { className: "template-banner" },
+      el("span", { style: "display:inline-flex;align-items:center;gap:6px" }, icon("template", 15), el("span", { textContent: "This card is a template." })),
+      useBtn);
   }
 
   const completeBtn = el("button", {
@@ -1120,7 +1393,7 @@ function renderCardModal() {
   const mainCol = el("div", { className: "modal-main" }, titleRow, actionChips, metaStrip, descSection, attSection, clSection);
   const sideCol = renderCommentsColumn(card);
 
-  const modal = el("div", { className: "card-modal" }, headerEl, archivedBanner, el("div", { className: "modal-columns" }, mainCol, sideCol));
+  const modal = el("div", { className: "card-modal" }, headerEl, archivedBanner, templateBanner, el("div", { className: "modal-columns" }, mainCol, sideCol));
 
   modal.addEventListener("dragover", (e) => {
     if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); modal.classList.add("dropping"); }
@@ -1165,23 +1438,21 @@ function renderDescriptionSection(card) {
     });
     sec.append(head, view);
   } else {
-    const ta = el("textarea", { className: "desc-edit", value: card.description, placeholder: "Write markdown description..." });
-    const save = async () => {
-      const val = ta.value;
-      editingDesc = false;
-      if (val !== card.description) await mutate(() => api("PATCH", `/api/tickets/${card.id}`, { description: val }));
-      else renderCardModal();
-    };
-    const saveBtn = el("button", { type: "button", className: "btn-primary", textContent: "Save" });
-    saveBtn.addEventListener("click", save);
-    const cancelBtn = el("button", { type: "button", className: "btn-subtle", textContent: "Cancel" });
-    cancelBtn.addEventListener("click", () => { editingDesc = false; renderCardModal(); });
     headBtn.addEventListener("click", () => { editingDesc = false; renderCardModal(); });
-    ta.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); save(); }
+    const editor = createRichEditor({
+      value: card.description,
+      placeholder: "Write markdown description...",
+      minHeight: 165,
+      autoFocus: true,
+      onUploadFiles: (files) => uploadFiles(card.id, files, { skipRefresh: true }),
+      onCancel: () => { editingDesc = false; renderCardModal(); },
+      onSave: async (val) => {
+        editingDesc = false;
+        if (val !== card.description) await mutate(() => api("PATCH", `/api/tickets/${card.id}`, { description: val }));
+        else await refresh();
+      },
     });
-    sec.append(head, ta, el("div", { className: "edit-actions" }, saveBtn, cancelBtn));
-    setTimeout(() => ta.focus());
+    sec.append(head, editor.root);
   }
   return sec;
 }
@@ -1318,7 +1589,9 @@ function renderChecklistsSection(card) {
     const progressRow = el("div", { className: "progress-row" }, el("span", { className: "progress-pct", textContent: `${pct}%` }), bar);
 
     const visibleItems = hideDone ? cl.items.filter((it) => !it.done) : cl.items;
-    const itemNodes = visibleItems.map((it) => {
+    const itemsWrap = el("div", { className: "cl-items-wrap" });
+    for (const it of visibleItems) {
+      const grip = el("span", { className: "cl-grip", title: "Drag to reorder" }, icon("grip", 13));
       const box = el("input", { type: "checkbox", checked: it.done });
       box.addEventListener("change", () => mutate(() => api("PATCH", `/api/items/${it.id}`, { done: box.checked })));
       const text = el("input", { type: "text", value: it.text });
@@ -1327,10 +1600,51 @@ function renderChecklistsSection(card) {
         val ? mutate(() => api("PATCH", `/api/items/${it.id}`, { text: val })) : (text.value = it.text);
       });
       text.addEventListener("keydown", (e) => { if (e.key === "Enter") text.blur(); });
-      const rm = el("button", { type: "button", className: "icon-btn", ariaLabel: "Remove item" }, icon("close", 14));
+      const conv = el("button", { type: "button", className: "icon-btn", title: "Convert to card", ariaLabel: "Convert to card" }, icon("arrowRight", 14));
+      conv.addEventListener("click", async () => {
+        await mutate(() => api("POST", `/api/items/${it.id}/convert`));
+        toast("Converted checklist item to card");
+      });
+      const rm = el("button", { type: "button", className: "icon-btn", title: "Remove item", ariaLabel: "Remove item" }, icon("close", 14));
       rm.addEventListener("click", () => mutate(() => api("DELETE", `/api/items/${it.id}`)));
-      return el("div", { className: "cl-item" + (it.done ? " done" : "") }, box, text, rm);
-    });
+
+      const row = el("div", { className: "cl-item" + (it.done ? " done" : ""), draggable: true }, grip, box, text, conv, rm);
+      row.dataset.itemId = it.id;
+      row.addEventListener("dragstart", (e) => {
+        if (e.target !== row) return;
+        e.stopPropagation();
+        itemDrag = { id: it.id, checklistId: cl.id };
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", it.id);
+        requestAnimationFrame(() => row.classList.add("dragging"));
+      });
+      row.addEventListener("dragover", (e) => {
+        if (!itemDrag || itemDrag.checklistId !== cl.id || itemDrag.id === it.id) return;
+        e.preventDefault();
+        e.stopPropagation();
+        itemsWrap.querySelectorAll(".cl-item").forEach((x) => x.classList.remove("drop-above", "drop-below"));
+        const r = row.getBoundingClientRect();
+        row.classList.add(e.clientY < r.top + r.height / 2 ? "drop-above" : "drop-below");
+      });
+      row.addEventListener("drop", async (e) => {
+        if (!itemDrag || itemDrag.checklistId !== cl.id || itemDrag.id === it.id) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const movedId = itemDrag.id;
+        itemDrag = null;
+        const r = row.getBoundingClientRect();
+        const after = e.clientY >= r.top + r.height / 2;
+        const rest = cl.items.filter((x) => x.id !== movedId);
+        let to = rest.findIndex((x) => x.id === it.id);
+        if (after) to++;
+        await mutate(() => api("PATCH", `/api/items/${movedId}`, { position: to }));
+      });
+      row.addEventListener("dragend", () => {
+        itemDrag = null;
+        itemsWrap.querySelectorAll(".cl-item").forEach((x) => x.classList.remove("dragging", "drop-above", "drop-below"));
+      });
+      itemsWrap.append(row);
+    }
 
     const addInput = el("input", { type: "text", className: "cl-add-input", placeholder: "Add an item..." });
     addInput.dataset.checklist = cl.id;
@@ -1349,7 +1663,7 @@ function renderChecklistsSection(card) {
     sec.append(el("div", { className: "checklist" },
       el("div", { className: "checklist-head" }, icon("checklist", 16), nameInput, ...headBtns),
       progressRow,
-      ...itemNodes,
+      itemsWrap,
       el("div", { className: "cl-add-row" }, addInput, addBtn)));
   }
   return sec;
@@ -1357,29 +1671,72 @@ function renderChecklistsSection(card) {
 
 function renderCommentsColumn(card) {
   const side = el("div", { className: "modal-side" });
-  const head = el("h3", { className: "section-title" },
-    icon("comment", 16),
-    el("span", { textContent: card.comments.length ? `Comments (${card.comments.length})` : "Comments" }));
-
-  const input = el("textarea", { className: "comment-input", placeholder: "Write a comment... (Markdown supported)" });
-  const postBtn = el("button", { type: "button", className: "btn-primary", textContent: "Save", style: "align-self:flex-start" });
-  const submit = async () => {
-    const body = input.value.trim();
-    if (!body) { input.focus(); return; }
-    input.value = "";
-    await mutate(() => api("POST", `/api/tickets/${card.id}/comments`, { body }));
-  };
-  postBtn.addEventListener("click", submit);
-  input.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); submit(); }
+  const detailsBtn = el("button", {
+    type: "button",
+    className: "btn-subtle",
+    style: "font-size:12px;padding:3px 8px",
+    textContent: showActivityDetails ? "Hide details" : "Show details",
   });
-  const composerEl = el("div", { className: "comment-composer" }, input, postBtn);
+  detailsBtn.addEventListener("click", () => {
+    showActivityDetails = !showActivityDetails;
+    renderCardModal();
+  });
+  const head = el("div", { className: "section-head" },
+    el("h3", { className: "section-title" },
+      icon("comment", 16),
+      el("span", { textContent: card.comments.length ? `Comments & activity (${card.comments.length})` : "Comments & activity" })),
+    detailsBtn);
+
+  let composerEl;
+  if (!commentComposing) {
+    composerEl = el("button", { type: "button", className: "comment-prompt-btn", textContent: "Write a comment..." });
+    composerEl.addEventListener("click", () => {
+      commentComposing = true;
+      renderCardModal();
+    });
+  } else {
+    const editor = createRichEditor({
+      value: "",
+      placeholder: "Write a comment...",
+      minHeight: 92,
+      compact: true,
+      autoFocus: true,
+      onUploadFiles: (files) => uploadFiles(card.id, files, { skipRefresh: true }),
+      onCancel: () => {
+        commentComposing = false;
+        renderCardModal();
+      },
+      onSave: async (raw) => {
+        const body = raw.trim();
+        if (!body) { editor.focus(); return; }
+        commentComposing = false;
+        await mutate(() => api("POST", `/api/tickets/${card.id}/comments`, { body }));
+      },
+    });
+    composerEl = editor.root;
+  }
+
+  const timeline = [
+    ...card.comments.map((c) => ({ kind: "comment", created_at: c.created_at, data: c })),
+    ...(showActivityDetails ? (card.activities || []).map((a) => ({ kind: "activity", created_at: a.created_at, data: a })) : []),
+  ];
+  timeline.sort((a, b) => b.created_at.localeCompare(a.created_at));
 
   const list = el("div", { className: "comment-list" });
-  if (!card.comments.length) {
-    list.append(el("p", { className: "hint-text", textContent: "No comments yet." }));
+  if (!timeline.length) {
+    list.append(el("p", { className: "hint-text", textContent: "No comments or activity yet." }));
   } else {
-    for (const c of card.comments) {
+    for (const entry of timeline) {
+      if (entry.kind === "activity") {
+        const a = entry.data;
+        list.append(el("div", { className: "activity-row" },
+          el("span", { className: "activity-icon" }, icon("activity", 13)),
+          el("div", { className: "activity-main" },
+            el("span", { className: "activity-msg", textContent: a.message }),
+            el("span", { className: "activity-time", textContent: fmtRelative(a.created_at), title: new Date(a.created_at).toLocaleString() }))));
+        continue;
+      }
+      const c = entry.data;
       const isEditing = editingCommentId === c.id;
       const editedLabel = c.updated_at && c.updated_at !== c.created_at ? " (edited)" : "";
       const timeSpan = el("span", { textContent: `${fmtRelative(c.created_at)}${editedLabel}`, title: new Date(c.created_at).toLocaleString() });
@@ -1403,22 +1760,22 @@ function renderCommentsColumn(card) {
 
       const cardEl = el("div", { className: "comment-card" }, el("div", { className: "comment-meta" }, timeSpan, actions));
       if (isEditing) {
-        const ta = el("textarea", { className: "comment-input", value: c.body });
-        const saveEdit = async () => {
-          const val = ta.value.trim();
-          if (!val) return;
-          editingCommentId = null;
-          await mutate(() => api("PATCH", `/api/comments/${c.id}`, { body: val }));
-        };
-        const saveBtn = el("button", { type: "button", className: "btn-primary", textContent: "Save" });
-        saveBtn.addEventListener("click", saveEdit);
-        const cancelBtn = el("button", { type: "button", className: "btn-subtle", textContent: "Cancel" });
-        cancelBtn.addEventListener("click", () => { editingCommentId = null; renderCardModal(); });
-        ta.addEventListener("keydown", (e) => {
-          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); saveEdit(); }
+        const editor = createRichEditor({
+          value: c.body,
+          placeholder: "Edit comment...",
+          minHeight: 92,
+          compact: true,
+          autoFocus: true,
+          onUploadFiles: (files) => uploadFiles(card.id, files, { skipRefresh: true }),
+          onCancel: () => { editingCommentId = null; renderCardModal(); },
+          onSave: async (raw) => {
+            const val = raw.trim();
+            if (!val) { editor.focus(); return; }
+            editingCommentId = null;
+            await mutate(() => api("PATCH", `/api/comments/${c.id}`, { body: val }));
+          },
         });
-        cardEl.append(ta, el("div", { className: "edit-actions" }, saveBtn, cancelBtn));
-        setTimeout(() => ta.focus());
+        cardEl.append(editor.root);
       } else {
         const bodyDiv = el("div", { className: "comment-body" });
         bodyDiv.innerHTML = markdown(c.body);
@@ -1436,15 +1793,48 @@ function openMoveCardPopover(anchor, card) {
   openPopover({
     anchor,
     title: "Move card",
-    width: 280,
+    width: 300,
     content: (body) => {
+      let targetBoardId = board.id;
+      let targetLists = board.lists;
       let targetListId = card.list_id;
       let targetPos = null;
+
       const renderMove = () => {
         body.replaceChildren();
+        if (boards.length > 1) {
+          body.append(el("div", { className: "popover-label", textContent: "Board" }));
+          const boardMenu = el("div", { className: "menu-list" });
+          for (const b of boards) {
+            const active = b.id === targetBoardId;
+            const btn = el("button", { type: "button", className: "menu-item" },
+              el("span", { textContent: b.name }),
+              active ? icon("check", 14) : null);
+            btn.addEventListener("click", async () => {
+              targetBoardId = b.id;
+              if (b.id === board.id) {
+                targetLists = board.lists;
+                targetListId = card.list_id;
+              } else {
+                const loaded = await api("GET", `/api/boards/${b.id}`);
+                targetLists = loaded.lists;
+                targetListId = targetLists[0]?.id || "";
+              }
+              targetPos = null;
+              renderMove();
+            });
+            boardMenu.append(btn);
+          }
+          body.append(boardMenu);
+        }
+
         body.append(el("div", { className: "popover-label", textContent: "Select list" }));
+        if (!targetLists.length) {
+          body.append(el("p", { className: "popover-msg", textContent: "No active lists on this board." }));
+          return;
+        }
         const listMenu = el("div", { className: "menu-list" });
-        for (const l of board.lists) {
+        for (const l of targetLists) {
           const active = l.id === targetListId;
           const btn = el("button", { type: "button", className: "menu-item" },
             el("span", { textContent: l.name }),
@@ -1452,7 +1842,7 @@ function openMoveCardPopover(anchor, card) {
             active ? icon("check", 14) : null);
           btn.addEventListener("click", () => {
             targetListId = l.id;
-            const targetList = board.lists.find((x) => x.id === targetListId);
+            const targetList = targetLists.find((x) => x.id === targetListId);
             targetPos = targetList.id === card.list_id ? Math.max(0, targetList.tickets.findIndex((t) => t.id === card.id)) : targetList.tickets.length;
             renderMove();
           });
@@ -1460,7 +1850,7 @@ function openMoveCardPopover(anchor, card) {
         }
         body.append(listMenu);
 
-        const targetList = board.lists.find((x) => x.id === targetListId) || board.lists[0];
+        const targetList = targetLists.find((x) => x.id === targetListId) || targetLists[0];
         const maxIdx = targetList.id === card.list_id ? Math.max(0, targetList.tickets.length - 1) : targetList.tickets.length;
         if (targetPos === null || targetPos > maxIdx) targetPos = maxIdx;
 
@@ -1487,9 +1877,16 @@ function openMoveCardPopover(anchor, card) {
         body.append(posRow);
 
         const moveBtn = el("button", { type: "button", className: "btn-primary", textContent: "Move" });
-        moveBtn.addEventListener("click", () => {
+        moveBtn.addEventListener("click", async () => {
           closePopover();
-          mutate(() => api("PATCH", `/api/tickets/${card.id}`, { list_id: targetListId, position: targetPos }));
+          if (targetBoardId !== board.id) {
+            if (openCardId === card.id) closeCardModal();
+            await mutate(() => api("PATCH", `/api/tickets/${card.id}`, { list_id: targetListId, position: targetPos }));
+            const destBoard = boards.find((b) => b.id === targetBoardId);
+            toast(`Moved "${card.title}" to ${destBoard?.name || "board"}`);
+          } else {
+            mutate(() => api("PATCH", `/api/tickets/${card.id}`, { list_id: targetListId, position: targetPos }));
+          }
         });
         body.append(moveBtn);
       };
@@ -1712,6 +2109,100 @@ function openCoverPopover(anchor, card) {
   });
 }
 
+function openDuplicateCardPopover(anchor, card, { fromTemplate = false } = {}) {
+  openPopover({
+    anchor,
+    title: fromTemplate ? "Create from template" : "Duplicate card",
+    width: 296,
+    content: (body) => {
+      let targetListId = card.list_id;
+      const titleInput = el("input", { type: "text", className: "popover-input", value: fromTemplate ? card.title : `${card.title} (copy)` });
+      const listMenu = el("div", { className: "menu-list" });
+      const renderLists = () => {
+        listMenu.replaceChildren();
+        for (const l of board.lists) {
+          const b = el("button", { type: "button", className: "menu-item" },
+            el("span", { textContent: l.name }),
+            l.id === targetListId ? icon("check", 14) : null);
+          b.addEventListener("click", () => { targetListId = l.id; renderLists(); });
+          listMenu.append(b);
+        }
+      };
+      renderLists();
+      const createBtn = el("button", { type: "button", className: "btn-primary", textContent: fromTemplate ? "Create card" : "Duplicate" });
+      const submit = async () => {
+        const title = titleInput.value.trim();
+        if (!title) { titleInput.focus(); return; }
+        closePopover();
+        const created = await api("POST", `/api/tickets/${card.id}/duplicate`, {
+          list_id: targetListId,
+          title,
+          is_template: fromTemplate ? false : card.is_template,
+        });
+        await refresh();
+        openCardModal(created.id);
+      };
+      createBtn.addEventListener("click", submit);
+      titleInput.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+      body.append(el("div", { className: "popover-label", textContent: "Title" }), titleInput,
+        el("div", { className: "popover-label", textContent: "List" }), listMenu, createBtn);
+      setTimeout(() => { titleInput.focus(); titleInput.select(); });
+    },
+  });
+}
+
+function openQuickRenamePopover(anchor, card) {
+  openPopover({
+    anchor,
+    title: "Rename card",
+    width: 288,
+    content: (body) => {
+      const inp = el("input", { type: "text", className: "popover-input", value: card.title });
+      const saveBtn = el("button", { type: "button", className: "btn-primary", textContent: "Save" });
+      const submit = () => {
+        const t = inp.value.trim();
+        if (!t) { inp.focus(); return; }
+        closePopover();
+        mutate(() => api("PATCH", `/api/tickets/${card.id}`, { title: t }));
+      };
+      saveBtn.addEventListener("click", submit);
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
+      body.append(inp, saveBtn);
+      setTimeout(() => { inp.focus(); inp.select(); });
+    },
+  });
+}
+
+function openShortcutsPopover(anchor) {
+  openPopover({
+    anchor,
+    title: "Keyboard shortcuts",
+    width: 332,
+    content: (body) => {
+      const shortcuts = [
+        ["Cmd+K or /", "Global search across all boards"],
+        ["n", "New card in first list"],
+        ["?", "Show keyboard shortcuts"],
+        ["Enter", "Open hovered card"],
+        ["e", "Rename hovered card"],
+        ["l", "Edit labels on hovered card"],
+        ["d", "Edit due date on hovered card"],
+        ["m", "Move hovered card"],
+        ["x", "Toggle complete on hovered card"],
+        ["c", "Archive hovered card"],
+        ["Esc", "Close active popover, drawer, or modal"],
+      ];
+      const grid = el("div", { className: "shortcuts-grid" });
+      for (const [k, desc] of shortcuts) {
+        grid.append(el("div", { className: "shortcut-row" },
+          el("kbd", { className: "kbd", textContent: k }),
+          el("span", { textContent: desc })));
+      }
+      body.append(grid);
+    },
+  });
+}
+
 function openCardMenuPopover(anchor, card, archived) {
   openPopover({
     anchor,
@@ -1721,6 +2212,15 @@ function openCardMenuPopover(anchor, card, archived) {
       const menu = el("div", { className: "menu-list" });
       const moveBtn = el("button", { type: "button", className: "menu-item" }, icon("arrowRight", 15), el("span", { textContent: "Move card" }));
       moveBtn.addEventListener("click", () => openMoveCardPopover(anchor, card));
+      const dupBtn = el("button", { type: "button", className: "menu-item" }, icon("copy", 15), el("span", { textContent: "Duplicate card" }));
+      dupBtn.addEventListener("click", () => openDuplicateCardPopover(anchor, card));
+      const tplBtn = el("button", { type: "button", className: "menu-item" },
+        icon("template", 15),
+        el("span", { textContent: card.is_template ? "Remove template" : "Make template" }));
+      tplBtn.addEventListener("click", () => {
+        closePopover();
+        mutate(() => api("PATCH", `/api/tickets/${card.id}`, { is_template: !card.is_template }));
+      });
       const copyBtn = el("button", { type: "button", className: "menu-item" }, icon("link", 15), el("span", { textContent: "Copy link" }));
       copyBtn.addEventListener("click", async () => {
         closePopover();
@@ -1755,20 +2255,201 @@ function openCardMenuPopover(anchor, card, archived) {
           },
         });
       });
-      menu.append(moveBtn, copyBtn, el("div", { className: "menu-divider" }), archBtn, delBtn);
+      menu.append(moveBtn, dupBtn, tplBtn, copyBtn, el("div", { className: "menu-divider" }), archBtn, delBtn);
       body.append(menu);
     },
   });
 }
 
-async function uploadFiles(ticketId, files) {
-  if (!files.length) return;
-  await mutate(async () => {
+async function uploadFiles(ticketId, files, { skipRefresh = false } = {}) {
+  if (!files.length) return [];
+  const uploaded = [];
+  const runUpload = async () => {
     for (const file of files) {
       const name = file.name || `pasted-${Date.now()}.${(file.type.split("/")[1] || "bin")}`;
-      await api("POST", `/api/tickets/${ticketId}/attachments?filename=${encodeURIComponent(name)}`, file);
+      const att = await api("POST", `/api/tickets/${ticketId}/attachments?filename=${encodeURIComponent(name)}`, file);
+      uploaded.push(att);
     }
+  };
+  if (skipRefresh) {
+    try {
+      await runUpload();
+      const found = findCardAny(ticketId);
+      if (found) found.card.attachments.push(...uploaded);
+    } catch {}
+  } else {
+    await mutate(runUpload);
+  }
+  return uploaded;
+}
+
+function highlightNodes(text, query) {
+  const terms = String(query || "").trim().split(/\s+/).filter(Boolean);
+  if (!terms.length || !text) return [document.createTextNode(text || "")];
+  const esc = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const re = new RegExp(`(${esc})`, "ig");
+  const parts = String(text).split(re);
+  return parts.filter(Boolean).map((p, idx) =>
+    idx % 2 === 1 ? el("mark", { textContent: p }) : document.createTextNode(p));
+}
+
+function closeGlobalSearch() {
+  globalSearch.open = false;
+  globalSearch.activeIndex = -1;
+  $("#search-results").hidden = true;
+}
+
+function flatSearchItems() {
+  return [
+    ...globalSearch.boards.map((b) => ({ kind: "board", data: b })),
+    ...globalSearch.tickets.map((t) => ({ kind: "ticket", data: t })),
+  ];
+}
+
+async function activateSearchItem(item) {
+  closeGlobalSearch();
+  $("#search").value = "";
+  filterState.query = "";
+  if (item.kind === "board") {
+    if (openCardId) closeCardModal({ skipRoute: true });
+    await loadBoard(item.data.id);
+    return;
+  }
+  const t = item.data;
+  if (!board || board.id !== t.board_id) {
+    if (openCardId) closeCardModal({ skipRoute: true });
+    await loadBoard(t.board_id, { skipRoute: true });
+  } else {
+    render();
+  }
+  openCardModal(t.id);
+}
+
+function renderSearchResults() {
+  const panel = $("#search-results");
+  if (!globalSearch.open || !globalSearch.query) {
+    panel.hidden = true;
+    panel.replaceChildren();
+    return;
+  }
+
+  const totalCount = globalSearch.boards.length + globalSearch.tickets.length;
+  const statusText = globalSearch.loading
+    ? "Searching across all boards..."
+    : `${totalCount} ${totalCount === 1 ? "result" : "results"} across all boards`;
+
+  const archBox = el("input", { type: "checkbox", checked: globalSearch.includeArchived });
+  archBox.addEventListener("change", () => {
+    globalSearch.includeArchived = archBox.checked;
+    runGlobalSearch();
   });
+  const head = el("div", { className: "search-results-head" },
+    el("span", { textContent: statusText }),
+    el("label", { className: "search-arch-toggle" }, archBox, el("span", { textContent: "Include archived" })));
+
+  const listWrap = el("div", { className: "search-results-body" });
+  if (!globalSearch.loading && totalCount === 0) {
+    listWrap.append(el("div", { className: "search-empty", textContent: `No boards or cards matching "${globalSearch.query}"` }));
+  } else {
+    let flatIdx = 0;
+    if (globalSearch.boards.length) {
+      listWrap.append(el("div", { className: "search-section-title", textContent: "Boards" }));
+      for (const b of globalSearch.boards) {
+        const idx = flatIdx++;
+        const themeObj = BOARD_THEMES.find((t) => t.id === b.theme) || BOARD_THEMES[0];
+        const row = el("button", {
+          type: "button",
+          className: "search-item" + (idx === globalSearch.activeIndex ? " active" : ""),
+        },
+        el("span", { className: "search-board-dot", style: `background:${themeObj.gradient}` }),
+        el("div", { className: "search-item-main" },
+          el("div", { className: "search-item-title" }, ...highlightNodes(b.name, globalSearch.query)),
+          el("div", { className: "search-item-meta" }, el("span", { textContent: `${b.ticket_count} cards` }))));
+        row.addEventListener("click", () => activateSearchItem({ kind: "board", data: b }));
+        listWrap.append(row);
+      }
+    }
+
+    if (globalSearch.tickets.length) {
+      listWrap.append(el("div", { className: "search-section-title", textContent: "Cards" }));
+      for (const t of globalSearch.tickets) {
+        const idx = flatIdx++;
+        const themeObj = BOARD_THEMES.find((x) => x.id === t.board_theme) || BOARD_THEMES[0];
+        const meta = el("div", { className: "search-item-meta" },
+          el("span", { className: "search-board-dot small", style: `background:${themeObj.gradient}` }),
+          el("span", { textContent: `${t.board_name} / ${t.list_name}` }));
+        if (t.archived) meta.append(el("span", { className: "search-tag archived", textContent: "Archived" }));
+        if (t.due_date) {
+          const st = dueState(t.due_date, t.completed);
+          meta.append(el("span", { className: `search-tag due-${st}`, textContent: fmtDate(t.due_date) }));
+        }
+        for (const l of t.labels.slice(0, 4)) {
+          meta.append(el("span", { className: "search-label-dot", style: `background:${l.color}`, title: l.name }));
+        }
+
+        const snippetEl = t.snippet
+          ? el("div", { className: "search-snippet" },
+            el("span", { className: "search-match-in", textContent: `${t.match_in}: ` }),
+            ...highlightNodes(t.snippet, globalSearch.query))
+          : null;
+
+        const row = el("button", {
+          type: "button",
+          className: "search-item" + (idx === globalSearch.activeIndex ? " active" : ""),
+        },
+        el("div", { className: "search-item-main" },
+          el("div", { className: "search-item-title" }, ...highlightNodes(t.title, globalSearch.query)),
+          meta,
+          snippetEl));
+        row.addEventListener("click", () => activateSearchItem({ kind: "ticket", data: t }));
+        listWrap.append(row);
+      }
+    }
+  }
+
+  panel.replaceChildren(head, listWrap);
+  panel.hidden = false;
+  const activeEl = panel.querySelector(".search-item.active");
+  if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+}
+
+async function runGlobalSearch() {
+  const q = globalSearch.query;
+  if (!q) { closeGlobalSearch(); return; }
+  const seq = ++globalSearch.seq;
+  globalSearch.loading = true;
+  globalSearch.open = true;
+  renderSearchResults();
+  try {
+    const res = await api("GET", `/api/search?q=${encodeURIComponent(q)}&archived=${globalSearch.includeArchived ? 1 : 0}&limit=25`);
+    if (seq !== globalSearch.seq) return;
+    globalSearch.boards = res.boards;
+    globalSearch.tickets = res.tickets;
+    globalSearch.activeIndex = (res.boards.length + res.tickets.length) > 0 ? 0 : -1;
+  } catch {
+    if (seq !== globalSearch.seq) return;
+    globalSearch.boards = [];
+    globalSearch.tickets = [];
+  } finally {
+    if (seq === globalSearch.seq) {
+      globalSearch.loading = false;
+      renderSearchResults();
+    }
+  }
+}
+
+function scheduleGlobalSearch() {
+  clearTimeout(globalSearch.timer);
+  const q = filterState.query;
+  globalSearch.query = q;
+  if (!q) {
+    globalSearch.seq++;
+    globalSearch.boards = [];
+    globalSearch.tickets = [];
+    closeGlobalSearch();
+    return;
+  }
+  globalSearch.timer = setTimeout(runGlobalSearch, 160);
 }
 
 function openViewer(card, attId) {
@@ -1818,10 +2499,38 @@ function setupStaticIconsAndEvents() {
   $("#search-icon").append(icon("search", 15));
   $("#search-clear").append(icon("close", 14));
   $("#filter-btn-icon").append(icon("filter", 14));
+  $("#shortcuts-btn").append(icon("keyboard", 16));
   $("#create-btn-icon").append(icon("plus", 15));
+  $("#view-board-icon").append(icon("layoutBoard", 14));
+  $("#view-table-icon").append(icon("table", 14));
+  $("#view-calendar-icon").append(icon("calendar", 14));
+  $("#automations-btn-icon").append(icon("bolt", 15));
   $("#theme-btn-icon").append(icon("palette", 15));
   $("#archive-btn-icon").append(icon("archive", 15));
   $("#board-menu-btn").append(icon("more", 16));
+
+  applyColorMode(colorMode);
+  $("#mode-btn").addEventListener("click", () => applyColorMode(colorMode === "dark" ? "light" : "dark"));
+  $("#shortcuts-btn").addEventListener("click", () => openShortcutsPopover($("#shortcuts-btn")));
+
+  document.querySelectorAll(".view-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentView = btn.dataset.view;
+      render();
+    });
+  });
+
+  $("#automations-btn").addEventListener("click", () => {
+    if (!board) return;
+    openAutomationsPopover({
+      anchor: $("#automations-btn"),
+      board,
+      api,
+      mutate,
+      openPopover,
+      confirmPopover,
+    });
+  });
 
   $("#brand-link").addEventListener("click", (e) => {
     e.preventDefault();
@@ -1841,12 +2550,42 @@ function setupStaticIconsAndEvents() {
   $("#search").addEventListener("input", (e) => {
     filterState.query = e.target.value.trim();
     render();
+    scheduleGlobalSearch();
+  });
+  $("#search").addEventListener("focus", () => {
+    if (filterState.query && !globalSearch.open) {
+      globalSearch.query = filterState.query;
+      runGlobalSearch();
+    }
+  });
+  $("#search").addEventListener("keydown", (e) => {
+    if (!globalSearch.open) return;
+    const items = flatSearchItems();
+    if (e.key === "ArrowDown" && items.length) {
+      e.preventDefault();
+      globalSearch.activeIndex = (globalSearch.activeIndex + 1) % items.length;
+      renderSearchResults();
+    } else if (e.key === "ArrowUp" && items.length) {
+      e.preventDefault();
+      globalSearch.activeIndex = (globalSearch.activeIndex - 1 + items.length) % items.length;
+      renderSearchResults();
+    } else if (e.key === "Enter" && globalSearch.activeIndex >= 0 && items[globalSearch.activeIndex]) {
+      e.preventDefault();
+      activateSearchItem(items[globalSearch.activeIndex]);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      closeGlobalSearch();
+    }
   });
   $("#search-clear").addEventListener("click", () => {
     $("#search").value = "";
     filterState.query = "";
+    scheduleGlobalSearch();
     render();
     $("#search").focus();
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (globalSearch.open && !e.target.closest(".search-wrap")) closeGlobalSearch();
   });
 
   $("#board-name").addEventListener("blur", async (e) => {
@@ -1867,8 +2606,17 @@ function setupStaticIconsAndEvents() {
   });
 
   document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !e.target.closest(".rich-editor")) {
+      e.preventDefault();
+      const s = $("#search");
+      s.focus();
+      s.select();
+      if (s.value.trim()) runGlobalSearch();
+      return;
+    }
     if (e.key === "Escape") {
       if (isPopoverOpen()) return;
+      if (globalSearch.open) { closeGlobalSearch(); return; }
       if (viewerState) { viewerState = null; renderViewer(); return; }
       if (openCardId) { closeCardModal(); return; }
       if (archiveOpen) { archiveOpen = false; renderArchiveDrawer(); return; }
@@ -1883,11 +2631,43 @@ function setupStaticIconsAndEvents() {
       renderViewer();
       return;
     }
-    if (e.key === "/" && !openCardId && !isPopoverOpen()) {
-      const tag = document.activeElement?.tagName;
-      if (tag !== "INPUT" && tag !== "TEXTAREA" && !document.activeElement?.isContentEditable) {
+    const tag = document.activeElement?.tagName;
+    const inInput = tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable;
+    if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!openCardId && !isPopoverOpen()) {
+      const k = e.key.toLowerCase();
+      if (e.key === "/") {
         e.preventDefault();
         $("#search").focus();
+        return;
+      }
+      if (e.key === "?") {
+        e.preventDefault();
+        openShortcutsPopover($("#shortcuts-btn"));
+        return;
+      }
+      if (k === "n" && board?.lists.length) {
+        e.preventDefault();
+        if (currentView === "board") document.querySelector(`.list[data-id="${board.lists[0].id}"] .add-card`)?.click();
+        else openCreatePopover($("#create-btn"));
+        return;
+      }
+      if (hoveredCardId) {
+        const found = findCardAny(hoveredCardId);
+        const anchor = document.querySelector(`.card[data-id="${hoveredCardId}"]`);
+        if (!found || !anchor) return;
+        const { card } = found;
+        if (e.key === "Enter") { e.preventDefault(); openCardModal(card.id); }
+        else if (k === "l") { e.preventDefault(); openLabelsPopover(anchor, card); }
+        else if (k === "d") { e.preventDefault(); openDatesPopover(anchor, card); }
+        else if (k === "m") { e.preventDefault(); openMoveCardPopover(anchor, card); }
+        else if (k === "e") { e.preventDefault(); openQuickRenamePopover(anchor, card); }
+        else if (k === "x") { e.preventDefault(); mutate(() => api("PATCH", `/api/tickets/${card.id}`, { completed: !card.completed })); }
+        else if (k === "c") {
+          e.preventDefault();
+          mutate(() => api("PATCH", `/api/tickets/${card.id}`, { archived: true }));
+          toast(`Archived "${card.title}"`, { undo: () => mutate(() => api("PATCH", `/api/tickets/${card.id}`, { archived: false })) });
+        }
       }
     }
   });

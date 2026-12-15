@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS tickets (
   due_date             TEXT,
   cover_attachment_id  TEXT,
   cover_color          TEXT,
+  is_template          INTEGER NOT NULL DEFAULT 0 CHECK (is_template IN (0, 1)),
   created_at           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
@@ -87,3 +88,25 @@ CREATE TABLE IF NOT EXISTS ticket_labels (
   PRIMARY KEY (ticket_id, label_id)
 );
 CREATE INDEX IF NOT EXISTS ticket_labels_label ON ticket_labels(label_id);
+
+CREATE TABLE IF NOT EXISTS activities (
+  id          TEXT PRIMARY KEY,
+  ticket_id   TEXT NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
+  kind        TEXT NOT NULL,
+  message     TEXT NOT NULL,
+  created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE INDEX IF NOT EXISTS activities_ticket ON activities(ticket_id, created_at);
+
+CREATE TABLE IF NOT EXISTS automations (
+  id            TEXT PRIMARY KEY,
+  board_id      TEXT NOT NULL REFERENCES boards(id) ON DELETE CASCADE,
+  name          TEXT NOT NULL,
+  enabled       INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0, 1)),
+  trigger_type  TEXT NOT NULL,
+  trigger_value TEXT NOT NULL DEFAULT '',
+  action_type   TEXT NOT NULL,
+  action_value  TEXT NOT NULL DEFAULT '',
+  created_at    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE INDEX IF NOT EXISTS automations_board ON automations(board_id, created_at);

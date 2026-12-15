@@ -3,7 +3,7 @@ import { createReadStream, existsSync, statSync, mkdirSync, unlinkSync, writeFil
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { timingSafeEqual } from "node:crypto";
-import { openDb, repo, newId, ATTACHMENTS_DIR, BOARD_THEMES } from "./db/index.js";
+import { openDb, repo, newId, ATTACHMENTS_DIR, BOARD_THEMES, AUTOMATION_TRIGGERS, AUTOMATION_ACTIONS } from "./db/index.js";
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "public");
 const PORT = Number(process.env.PORT || 3000);
@@ -82,6 +82,12 @@ const route = (method, pattern, handler) => {
 };
 
 route("GET", "/api/boards", () => [200, r.listBoards()]);
+route("GET", "/api/search", ({ url }) => {
+  const q = (url.searchParams.get("q") || "").trim();
+  const includeArchived = url.searchParams.get("archived") === "1" || url.searchParams.get("archived") === "true";
+  const limit = Math.max(1, Math.min(100, Number(url.searchParams.get("limit")) || 30));
+  return { query: q, ...r.search(q, { includeArchived, limit }) };
+});
 route("POST", "/api/boards", async ({ req }) => {
   const body = await json(req);
   const name = text(body.name, "name");
@@ -126,6 +132,20 @@ route("DELETE", "/api/lists/:id", ({ p }) => {
   removeFiles(files);
   return [204];
 });
+route("POST", "/api/lists/:id/sort", async ({ req, p }) => {
+  const { by } = await json(req);
+  const allowed = new Set(["newest", "oldest", "title_asc", "title_desc", "due_asc"]);
+  need(allowed.has(by), 400, "Invalid sort");
+  need(r.sortList(p.id, by));
+  return { ok: true };
+});
+route("POST", "/api/lists/:id/copy", async ({ req, p }) => {
+  const body = await json(req);
+  const name = typeof body.name === "string" && body.name.trim() ? body.name.trim() : undefined;
+  const id = r.copyList(p.id, name);
+  need(id);
+  return [201, { id }];
+});
 
 route("POST", "/api/lists/:id/tickets", async ({ req, p }) => {
   const { title, description } = await json(req);
@@ -145,6 +165,7 @@ route("PATCH", "/api/tickets/:id", async ({ req, p }) => {
   if (typeof body.description === "string") fields.description = body.description;
   if (body.completed !== undefined) fields.completed = Boolean(body.completed);
   if (body.archived !== undefined) fields.archived = Boolean(body.archived);
+  if (body.is_template !== undefined) fields.is_template = Boolean(body.is_template);
   if (Object.hasOwn(body, "due_date")) {
     if (body.due_date === null || body.due_date === "") fields.due_date = null;
     else {
@@ -177,6 +198,16 @@ route("DELETE", "/api/tickets/:id", ({ p }) => {
   removeFiles(files);
   return [204];
 });
+route("POST", "/api/tickets/:id/duplicate", async ({ req, p }) => {
+  const body = await json(req);
+  const id = r.duplicateTicket(p.id, {
+    listId: typeof body.list_id === "string" && body.list_id ? body.list_id : undefined,
+    title: typeof body.title === "string" && body.title.trim() ? body.title.trim() : undefined,
+    isTemplate: body.is_template !== undefined ? Boolean(body.is_template) : undefined,
+  });
+  need(id);
+  return [201, { id }];
+});
 
 route("POST", "/api/tickets/:id/checklists", async ({ req, p }) => {
   const { name } = await json(req);
@@ -196,10 +227,19 @@ route("POST", "/api/checklists/:id/items", async ({ req, p }) => {
 });
 route("PATCH", "/api/items/:id", async ({ req, p }) => {
   const body = await json(req);
-  need(r.updateItem(p.id, { text: body.text !== undefined ? text(body.text, "text") : undefined, done: body.done }));
+  need(r.updateItem(p.id, {
+    text: body.text !== undefined ? text(body.text, "text") : undefined,
+    done: body.done,
+    position: body.position !== undefined ? Number(body.position) : undefined,
+  }));
   return { ok: true };
 });
 route("DELETE", "/api/items/:id", ({ p }) => { need(r.deleteItem(p.id)); return [204]; });
+route("POST", "/api/items/:id/convert", ({ p }) => {
+  const out = r.convertItemToTicket(p.id);
+  need(out);
+  return [201, out];
+});
 
 route("POST", "/api/tickets/:id/attachments", async ({ req, p, url }) => {
   need(r.getTicket(p.id));
@@ -286,6 +326,45 @@ route("PUT", "/api/tickets/:id/labels/:labelId", ({ p }) => {
 route("DELETE", "/api/tickets/:id/labels/:labelId", ({ p }) => {
   need(r.getTicket(p.id));
   r.removeTicketLabel(p.id, p.labelId);
+  return [204];
+});
+
+route("POST", "/api/boards/:id/automations", async ({ req, p }) => {
+  need(r.getBoard(p.id));
+  const body = await json(req);
+  const name = text(body.name, "name");
+  need(AUTOMATION_TRIGGERS.includes(body.trigger_type), 400, "Invalid trigger_type");
+  need(AUTOMATION_ACTIONS.includes(body.action_type), 400, "Invalid action_type");
+  return [201, r.createAutomation(p.id, {
+    name,
+    enabled: body.enabled !== false,
+    trigger_type: body.trigger_type,
+    trigger_value: typeof body.trigger_value === "string" ? body.trigger_value : "",
+    action_type: body.action_type,
+    action_value: typeof body.action_value === "string" ? body.action_value : "",
+  })];
+});
+route("PATCH", "/api/automations/:id", async ({ req, p }) => {
+  const body = await json(req);
+  const fields = {};
+  if (body.name !== undefined) fields.name = text(body.name, "name");
+  if (body.enabled !== undefined) fields.enabled = Boolean(body.enabled);
+  if (body.trigger_type !== undefined) {
+    need(AUTOMATION_TRIGGERS.includes(body.trigger_type), 400, "Invalid trigger_type");
+    fields.trigger_type = body.trigger_type;
+  }
+  if (body.trigger_value !== undefined) fields.trigger_value = String(body.trigger_value);
+  if (body.action_type !== undefined) {
+    need(AUTOMATION_ACTIONS.includes(body.action_type), 400, "Invalid action_type");
+    fields.action_type = body.action_type;
+  }
+  if (body.action_value !== undefined) fields.action_value = String(body.action_value);
+  const updated = r.updateAutomation(p.id, fields);
+  need(updated);
+  return updated;
+});
+route("DELETE", "/api/automations/:id", ({ p }) => {
+  need(r.deleteAutomation(p.id));
   return [204];
 });
 
