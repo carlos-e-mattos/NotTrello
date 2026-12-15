@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotTrello</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <select id="board-select" aria-label="Board"></select>
+  <button id="new-board">+ New board</button>
+  <h1 id="board-name" contenteditable="true" spellcheck="false"></h1>
+  <input id="search" type="search" placeholder="Filter tickets">
+  <div class="actions">
+    <button id="export-btn">Export JSON</button>
+    <button id="delete-board">Delete board</button>
+  </div>
+</header>
+<div id="toast" class="toast" hidden></div>
+<main id="board" class="board"></main>
+
+<dialog id="card-dialog">
+  <form method="dialog" class="card-form">
+    <div class="dialog-head">
+      <textarea id="card-title" rows="1" spellcheck="false"></textarea>
+      <button value="close" class="icon" aria-label="Close">&times;</button>
+    </div>
+    <p class="muted">in list <span id="card-list-name"></span></p>
+    <section>
+      <div class="section-head"><h3>Description</h3><button type="button" id="desc-toggle">Edit</button></div>
+      <div id="desc-view" class="desc-view"></div>
+      <textarea id="desc-edit" rows="10" hidden></textarea>
+    </section>
+    <section id="attachments-section">
+      <div class="section-head">
+        <h3>Attachments <span id="att-count" class="count"></span></h3>
+        <label class="btn-light">Upload<input id="att-input" type="file" multiple hidden></label>
+      </div>
+      <div id="attachments" class="attachments"></div>
+      <p class="muted hint">Drop files here or paste an image to attach it.</p>
+    </section>
+    <section>
+      <div class="section-head"><h3>Checklists</h3><button type="button" id="add-checklist">Add checklist</button></div>
+      <div id="checklists"></div>
+    </section>
+    <div class="dialog-foot">
+      <button type="button" id="delete-card" class="danger">Delete ticket</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="viewer">
+  <form method="dialog"><button class="icon close-viewer" aria-label="Close">&times;</button></form>
+  <img id="viewer-img" alt="">
+  <p id="viewer-name"></p>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "nottrello",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "reseed": "node scripts/seed.js --force"
+  }
+}

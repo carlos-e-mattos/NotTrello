@@ -1,0 +1,984 @@
+{
+ "name": "My Trello board",
+ "lists": [
+  {
+   "id": "6afc95fdb2844d4d17bae040",
+   "name": "Inbox",
+   "cards": [
+    {
+     "id": "6afc95fdb2844d4d17bae06c",
+     "name": "https://www.loom.com/share/0e6813b76cd44ca48d892af56be658f5?sid=80638cfb-e43b-42df-8940-63f4811bb13f",
+     "desc": "",
+     "checklists": []
+    },
+    {
+     "id": "6afc95fdb2844d4d17bae079",
+     "name": "Capture from email and Slack",
+     "desc": "**Quickly add to-dos from email, Slack, and more!**\n\n- **Send emails to your Trello Inbox as cards** for reminders and to-dos by forwarding an email to [inbox@app.trello.com](mailto:inbox@app.trello.com \"‌\"). Find out more by [visiting our help page](https://support.atlassian.com/trello/docs/creating-cards-by-email/ \"‌\").\n- **Save important messages from Slack** **to your Inbox** so you can read, process, and prioritize them later. Try out the different ways in the checklist below!\n\n[https://www.loom.com/share/f6b5f37a57904b56ae05ce6f1a4c5225?sid=e0eb8092-414f-4eaf-99c4-d13f864fcb05](https://www.loom.com/share/f6b5f37a57904b56ae05ce6f1a4c5225?sid=e0eb8092-414f-4eaf-99c4-d13f864fcb05 \"smartCard-embed\")\n\n[https://www.loom.com/share/edbf69cbd3074bc1a9bbc5569b5f4d60?sid=e225b951-a4b8-4d0f-b2e2-69299423aab4](https://www.loom.com/share/edbf69cbd3074bc1a9bbc5569b5f4d60?sid=e225b951-a4b8-4d0f-b2e2-69299423aab4 \"smartCard-embed\")",
+     "checklists": [
+      {
+       "name": "Try capturing to-dos from Email and Slack 📧",
+       "items": [
+        {
+         "name": "Send an email to inbox@app.trello.com from the email associated with your Trello account",
+         "done": false
+        },
+        {
+         "name": "[Open Trello in Slack](https://slack.com/app_redirect?app=A074YH40Z)",
+         "done": false
+        },
+        {
+         "name": "Add a Trello card from Slack by using Slack's 'Save for later' feature",
+         "done": false
+        },
+        {
+         "name": "Add a Trello card from Slack by reacting to a message with the :inbox_tray: emoji",
+         "done": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6afc95fdb2844d4d17bae093",
+     "name": "Dive into Trello basics",
+     "desc": "- **Organize your to-dos with boards** by curating Lists and using card features\n- **Schedule with Planner** by connecting your calendar to Trello and scheduling time to focus on getting things done.\n- **Tie it all together** by viewing your Inbox, boards, and Planner side-by-side to organize all your to-dos. You can expand or collapse each panel using the navigation bar.\n\n[https://www.loom.com/share/0b76968e11e74f54affba7e080800c91?sid=aef7ae51-8273-4cfc-9e66-0226e8084592](https://www.loom.com/share/0b76968e11e74f54affba7e080800c91?sid=aef7ae51-8273-4cfc-9e66-0226e8084592 \"smartCard-embed\")",
+     "checklists": [
+      {
+       "name": "Boards and Cards",
+       "items": [
+        {
+         "name": "Organize your to-dos by dragging and dropping a card from :inbox_tray: Inbox to :arrow_right: board",
+         "done": false
+        },
+        {
+         "name": "Add a due date :calendar: to the card of an upcoming to-do",
+         "done": false
+        },
+        {
+         "name": "Add and apply labels or custom fields to organize your cards (i.e. work, personal, high, medium, or low)",
+         "done": false
+        },
+        {
+         "name": "Mark a to-do as complete by hovering over a card and selecting \"mark complete\" :white_check_mark:",
+         "done": false
+        }
+       ]
+      },
+      {
+       "name": "Navigation bar",
+       "items": [
+        {
+         "name": "Toggle :left_right_arrow: the icons in the navigation bar to see different views of your boards, Inbox, Planner, and the Board Switcher",
+         "done": false
+        }
+       ]
+      },
+      {
+       "name": "Planner",
+       "items": [
+        {
+         "name": "Connect your calendar :calendar:",
+         "done": false
+        },
+        {
+         "name": "Schedule time for your to-dos by dragging and dropping a card from :inbox_tray: Inbox to :arrow_right: Planner :calendar:",
+         "done": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6afc95fdb2844d4d17bae07f",
+     "name": "Download the mobile app",
+     "desc": "**Trello brings all your ideas, to-dos, and tools together wherever you go!**\n\n[Get the mobile app](https://trello.com/platforms \"‌\") :iphone: and escape the clutter and chaos of scattered tasks.\n\n[https://www.loom.com/share/c9fcc8326c86478b9d052be88b133ba4?sid=40430591-d8bd-4b61-9074-ee220f083422](https://www.loom.com/share/c9fcc8326c86478b9d052be88b133ba4?sid=40430591-d8bd-4b61-9074-ee220f083422 \"smartCard-embed\")",
+     "checklists": [
+      {
+       "name": "Trello mobile",
+       "items": [
+        {
+         "name": "Get the Trello mobile app https://trello.com/platforms",
+         "done": false
+        },
+        {
+         "name": "Add a to-do to :inbox_tray: Inbox from :iphone: mobile",
+         "done": false
+        },
+        {
+         "name": "Use :microphone: voice-to-capture from your iPhone to add a to-do to Inbox by saying \"Hey Siri, add [Card name] to Trello\"",
+         "done": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6afc95feb2844d4d17bae0a4",
+     "name": "Work smarter",
+     "desc": "Supercharge your productivity in Trello with features like **automation, AI, card mirroring,** and **Power-ups**.",
+     "checklists": [
+      {
+       "name": "Try Trello's power features",
+       "items": [
+        {
+         "name": "Improve your communication with cardback descriptions or comments with Trello AI :sparkles: https://www.atlassian.com/blog/trello/introducing-ai-powered-trello",
+         "done": false
+        },
+        {
+         "name": "Set up a :repeat: repeatable task with automation https://trello.com/guide/automate-anything",
+         "done": false
+        },
+        {
+         "name": "Mirror :eyes: a card to view or edit it from more than one board",
+         "done": false
+        },
+        {
+         "name": "Get more Trello superpowers and integrations by adding Power-ups :sparkles: https://trello.com/power-ups",
+         "done": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6afc95feb2844d4d17bae0bc",
+     "name": "Manage your team's projects",
+     "desc": "**With Trello and Jira together, you can accomplish anything with cross-functional teams.**\n\nLove the ease of Trello but looking for project management features for your cross-functional teams? Check out **Jira**!\n\nJira combines powerful features _(subtasks, reporting, and more!)_ with an easy-to-use interface. Because it’s brought to you by the same company as Trello, it will also integrate with your Trello board through **Jira lists**, letting you manage your work wherever feels right to you.\n\n### Curious? [Try Jira now](https://www.atlassian.com/software/jira \"‌\")",
+     "checklists": [
+      {
+       "name": "Jira",
+       "items": [
+        {
+         "name": "Sign up for Jira https://www.atlassian.com/software/jira",
+         "done": false
+        },
+        {
+         "name": "Create a Jira list in Trello to track and manage a list of Jira issues",
+         "done": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6afc98b7744c71f6ede192f9",
+   "name": "To Verify",
+   "cards": [
+    {
+     "id": "6afc98c41d051bbcb25b58c1",
+     "name": "Troca do e-mail de confirmação de conta",
+     "desc": "Necessidade de troca de e-mail:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: nenhum. Imagens: image1.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad23a421d025c5ca5654",
+     "name": "Perfis excluídos e readicionados pelo backoffice não aparecem na plataforma",
+     "desc": "Bárbara excluiu o perfil dela pelo backoffice pra testar a comunicação de entrada e, depois de adicionar de novo, ele não aparecia na plataforma.\n\nO formulário do backoffice também não deixa claro que um usuário pode ter vários perfis. Não foi resolvido na conversa.\n\n---\nOrigem: conversa no Slack com a Bárbara, 28/10/2026.",
+     "checklists": []
+    },
+    {
+     "id": "6afdfd9288dc9a83ca29840d",
+     "name": "Link de confirmação leva para página de atenção",
+     "desc": "Pessoal, a gente consegue que não apareça essa mensagem pros usuários?\nEu fui confirmar minha conta na trial e apareceu isso.\n\nO link de confirmação passa pelo rastreamento de cliques do e-mail (url6156.mediacaonline.com/ls/click...), que é http, e o navegador mostra \"Este site não dá suporte a uma conexão segura\".\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: image4c.png, image4d.png.",
+     "checklists": []
+    }
+   ]
+  },
+  {
+   "id": "6b07366cb198850af740396e",
+   "name": "Pending Quote",
+   "cards": [
+    {
+     "id": "6b0756bde51268d115c2b537",
+     "name": "Tirar o botão \"Redesignação\" da etapa de envio do termo (Itaú)",
+     "desc": "Tirar o botão \"Redesignação\" da etapa de envio do termo, porque ali a decisão já foi tomada.\n\nDa reunião com a Bárbara:\nPara o Itaú a redesignação ali não faz sentido e é um botão a mais. Para os outros clientes a Bárbara acha que o botão ficou bom, então seria uma configuração só do Itaú. Para orçar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 8, seção \"Aba \"Resolvido\" (termo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c0c94f78548b7062de",
+     "name": "Campo \"Resposta do requerente\" (positiva ou negativa) na proposta",
+     "desc": "Trocar o campo \"Resumo de cálculo\" por \"Resposta do requerente\" (positiva ou negativa), já que proposta e resumo são a mesma coisa. (O Itaú vai mandar a lista de campos)\n\nDa reunião com a Bárbara:\nNo fim da reunião a Bárbara disse que o \"Resumo de cálculo\" pode ficar e que basta adicionar \"Resposta do requerente\". Também pediram mais opções de tipo de documento (por exemplo \"Proposta do requerente\"), para não terem que escrever toda vez e ficar o registro nos documentos. Melhoria para orçar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 15, seção \"Proposta e resposta\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c10af184a2cde13942",
+     "name": "Unidade \"Protocolo\" automática em todo caso novo",
+     "desc": "Em todo caso novo, a unidade deve ser Protocolo automaticamente, sem precisar escolher. Isso vale para qualquer usuário, e o sindicato continua vendo as outras unidades. (É um pedido antigo. Bárbara: depende do time de produto)\n\nDa reunião com a Bárbara:\nTodos os casos deles entram em Protocolo e depois eles trocam a unidade. Às vezes o sindicato cadastra na unidade errada e o caso fica perdido (já aconteceu de ficar 60 dias sem ninguém achar). É um pedido antigo que o produto recusou, mas o Itaú está disposto a pagar. Seria configuração só do Itaú. Melhoria para orçar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 16, seção \"Cadastro (operação e protocolo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c19cc6b227789c48b3",
+     "name": "Fila de Protocolo em ordem cronológica, mais antigo no topo",
+     "desc": "Mostrar a fila de protocolo em ordem cronológica, com o caso mais antigo no topo pela data e hora do cadastro.\n\nDa reunião com a Bárbara:\nEles filtram a unidade Protocolo e agendam na ordem em que os casos entraram (151, 152, 153...); depois de agendar, trocam a unidade e salvam. Hoje a ordem é a inversa e eles têm que ir até o fim da página para achar o primeiro. A Bárbara perguntou se faz sentido mesmo, já que casos de um ano atrás viriam primeiro, e eles confirmaram que sim. Talvez sirva para outros clientes. Melhoria para orçar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 17, seção \"Cadastro (operação e protocolo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c21d89d2152e9e1ff2",
+     "name": "Baixar o termo de reivindicação e trocar a unidade sem sair do caso",
+     "desc": "Fazer tudo em uma tela só: baixar o termo de reivindicação e trocar a unidade sem sair do caso aberto.\n\nDa reunião com a Bárbara:\nFluxo de hoje: abrem o caso, copiam a funcional e os dados do requerente para o sistema deles, vão na aba de documentos, baixam o termo de reivindicação que o sindicato subiu no cadastro, voltam para o painel, trocam a unidade (sinal de que o caso já foi agendado) e salvam. Um botão no painel do caso para baixar o documento do cadastro já resolveria. Melhoria para orçar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 18, seção \"Cadastro (operação e protocolo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c36a7521de1ed82e26",
+     "name": "Aviso de cadastro possivelmente duplicado",
+     "desc": "Avisar quando o cadastro pode estar duplicado, algo como \"esta funcional foi cadastrada em X, deseja continuar?\". O aviso só alerta e não impede o cadastro.\n\nDa reunião com a Bárbara:\nPedido com bastante ênfase: às vezes o sindicato cadastra o mesmo caso três vezes e o Itaú é cobrado por isso. A comparação deve ser só por números (funcional, número do processo), não por nome ou assunto, porque nas defensorias é comum ter assuntos iguais (divórcio litigioso, divórcio consensual). A Bárbara acha que pode valer para todos os clientes, não só para o Itaú. Para orçar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 21, seção \"Cadastro (operação e protocolo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c6236db4caae816c62",
+     "name": "Deixar só \"primeira reunião/segunda reunião\" nas opções de reunião",
+     "desc": "Remover todas as outras opções e deixar apenas \"primeira reunião/segunda reunião\" (e apenas \"reunião\", caso tenha mais de duas).\n\nDa reunião com a Bárbara:\nComplementa o item 28. Seria configuração só do Itaú. Para orçar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 29, seção \"Reunião\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    }
+   ]
+  },
+  {
+   "id": "6afc98b8e6eddde5e318c69c",
+   "name": "Later",
+   "cards": [
+    {
+     "id": "6afc991a27b34a405d57df5e",
+     "name": "Cadastro de mediadores e administradores em massa",
+     "desc": "Na plataforma anterior era possível fazer o cadastro de mediadores e administradores em massa:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: nenhum. Imagens: image40.png, image41.png, image42.png, image43.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc991ee28a0f1f06bd0237",
+     "name": "Relatório de negociação assíncrona",
+     "desc": "Na nova plataforma não fizemos o relatório de negociação assíncrona:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: nenhum. Imagens: image44.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc992977dbd150efafef8d",
+     "name": "Canal de ajuda (os materiais ficam com a Bárbara)",
+     "desc": "Criar um canal de ajuda (criar os materiais fica comigo):\n\n> Comentário de Bárbara da Silva Lima Duarte em 12/11/2026: Preciso incluir isso nos materiais que temos que fazer de SaaS. Estamos sem um site de ajuda.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: rosa. Imagens: image51.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad2175915da121819a45",
+     "name": "Advogados na negociação pelo polo do cliente",
+     "desc": "Na plataforma antiga os advogados entravam na negociação pelo polo do cliente. Na nova ainda não entram.\n\n---\nOrigem: conversa no Slack com a Bárbara, 30/10/2026.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad21439aa6fe75b3d8b8",
+     "name": "Outra parte do mesmo polo substituir a proposta pendente",
+     "desc": "Hoje, com uma proposta pendente, ninguém do mesmo polo manda outra, só encerra a negociação. Na plataforma antiga o \"Nova proposta\" ficava liberado.\n\nBárbara acha que deveria poder mais de um, porque pode ter mais de uma empresa e mais de um interessado, mas ficou de pensar. A negociação por polo (qualquer parte do polo responde, aceita ou recusa) já funciona.\n\n---\nOrigem: conversa no Slack com a Bárbara, 30/10/2026. Caso de exemplo: ID 1538.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad22238e52eba67f7425",
+     "name": "Extras da negociação assíncrona",
+     "desc": "Planilha \"MOL - Controles Negociação Assíncrona\" e áudio que a Bárbara mandou em 10/11.\n\nSendo feito numa branch separada, sem deploy, pra não mexer no que já está no trial. Bárbara: sem pressa, não tem cliente usando por enquanto.\n\n---\nOrigem: conversa no Slack com a Bárbara, 10/11/2026 e 12/11/2026.",
+     "checklists": []
+    }
+   ]
+  },
+  {
+   "id": "6afc98b7235d5e67b0eb0d52",
+   "name": "To Do",
+   "cards": []
+  },
+  {
+   "id": "6afc98b80d35c129a7c36c2e",
+   "name": "Done",
+   "cards": [
+    {
+     "id": "6b09dd7bd006e72f292b8626",
+     "name": "Login de uma pessoa preso no e-mail de outra (incidente TJES)",
+     "desc": "Editar o e-mail de alguém na tela de cadastro só mudava o perfil: o login ficava com o e-mail antigo, porque a validação de senha fazia o salvamento falhar em silêncio. Assim um mesmo e-mail ficou dividido entre duas pessoas, e em 25/11 alguém fez o reset de senha e entrou no perfil de outra representante (casos ID 3760, 4043 e 9179).\n\nCorreção no PR #855, merge em develop em 27/11 (c0ecda6): o login acompanha a troca de e-mail feita pelo admin, o erro aparece na tela em vez de sumir, e os cadastros de perfil, representante e mediado recusam e-mail que já é de outra pessoa. Falta o deploy via RFC vinculada ao incidente e conferir em produção.\n\nAjuste no PR #856, merge em develop em 27/11 (a4c00ab): a recusa mostra só a mensagem do e-mail em uso, sem o aviso genérico de erro.\n\nTestado antes e depois da correção no ambiente local, com cadastros de teste: capturas e estado do banco anexados.\n\nFora do PR: o convite de parte reaproveita a conta de outra pessoa quando o e-mail já existe, e em negociação já entra logado nela.\n\n---\nOrigem: TPJUD-688 (Jira) e incidente de segurança do TJES de 25/11.",
+     "checklists": [
+      {
+       "name": "Evidências",
+       "items": [
+        {
+         "name": "Teste antes e depois da correção no ambiente local (capturas anexadas)",
+         "done": true
+        },
+        {
+         "name": "Linha do tempo do incidente (ajustes e acessos)",
+         "done": false
+        },
+        {
+         "name": "Logs de acesso dos casos ID 3760, 4043 e 9179 (pedido ao DevOps)",
+         "done": false
+        },
+        {
+         "name": "Logs de download do S3 e resposta da Clicksign sobre os 4 documentos dela",
+         "done": false
+        },
+        {
+         "name": "Conferência em produção depois do deploy",
+         "done": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6afcad2380b3953f96e57e19",
+     "name": "Presença do relatório de horas com Meet e Teams",
+     "desc": "Bárbara perguntou se a presença do relatório de horas funciona com Meet e Teams, não só com o Zoom.\n\nTestado só localmente, com as respostas dos três providers.\n\n---\nOrigem: conversa no Slack com a Bárbara, 09/11/2026.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756bf6caa689c1444a5c2",
+     "name": "Lista de permissões na vertical e com menos opções",
+     "desc": "Mostrar a lista de permissões na vertical e com menos opções.\n\nDa reunião com a Bárbara:\nReclamaram bastante: as permissões estão gigantes e poluindo a tela, e acham que era melhor antes. Na prática marcam só eles mesmos e o sindicato.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 12, seção \"Permissões e assinantes\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c446e7d2dfd1ccd783",
+     "name": "Mais destaque e contraste nos botões, títulos e subcaixas",
+     "desc": "Destacar mais os botões de comando e deixar claro o que é título e o que é subcaixa (sessões, comunicação, arquivos). Também foi pedido mais contraste, porque o texto cinza claro e os ícones em tons pastel dificultam a leitura, e há pessoas com deficiência visual no time.\n\nDa reunião com a Bárbara:\nA Vera disse que a plataforma parece \"transparente\" e pouco intuitiva: para achar as coisas precisa ler tudo, os botões são pequenos e parecem todos iguais (por exemplo, as sessões do caso). Antes batia o olho e sabia qual botão procurar. Sugestões da Bárbara: ícones mais coloridos dentro da mesma paleta, negrito e letra um pouco maior nos botões.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 24, seção \"Visual e acessibilidade\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b075c02fea43755d39946a8",
+     "name": "Motivos do reagendamento",
+     "desc": "Ao reagendar, poder escolher por que o caso foi reagendado, como nos botões da plataforma anterior:\nO requerido não vai conseguir participar\nO requerente não vai conseguir participar\nO mediador precisa trocar\nAmbos faltaram, mas avisaram que precisariam remarcar\nOutra questão\n\nO motivo deve ir para algum relatório, para que eles saibam por que cada caso foi alterado sem fazer controle paralelo. Antes eles registravam isso no formulário de pós-sessão.\n\nO card \"Registrar desistência e reagendamento antes da sessão\" (Done, v1.0.23) levou o reagendamento para os relatórios, mas sem motivo. Verificar no código se o \"Reagendar\" já pede motivo antes de fazer.\n\n---\nOrigem: transcrição da reunião com a Bárbara. Não está na \"Lista de feedbacks do Itaú\".",
+     "checklists": []
+    },
+    {
+     "id": "6b075c02f21724b765f3008c",
+     "name": "Motivos do \"Não\" no Resolvido (\"Por que não teve?\")",
+     "desc": "Na plataforma anterior, ao marcar \"Não\" (não acordo) no Resolvido, aparecia a pergunta \"Por que não teve?\" com as opções:\nAusência de ambas as partes\nAusência da parte solicitada\nProblemas técnicos\nOutros (com campo para escrever o que aconteceu)\n\nA plataforma nova não trouxe essas opções. A Bárbara acha que deveriam aparecer de qualquer jeito.\n\n---\nOrigem: transcrição da reunião com a Bárbara. Não está na \"Lista de feedbacks do Itaú\".",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c27ba72b75ca2df061",
+     "name": "Renomear \"Assunto/Descrição\" para \"Funcional\", junto dos dados do requerente",
+     "desc": "Renomear o campo \"Assunto/Descrição\" para \"Funcional\" e colocá-lo junto com os dados do requerente.\n\nDa reunião com a Bárbara:\nA funcional é um dos dados que eles copiam do caso para o sistema deles (ver item 18).\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 19, seção \"Cadastro (operação e protocolo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c4f876ddb91212e026",
+     "name": "Trazer de volta as outras unidades (hoje só aparece \"Protocolo\")",
+     "desc": "Trazer de volta as outras unidades, porque hoje só aparece \"Protocolo\". (Bárbara vai ajustar)\n\nDa reunião com a Bárbara:\nCom a Bárbara: na configuração do Itaú ela não cadastrou todas as unidades que eles usam.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 23, seção \"Cadastro (operação e protocolo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b075c038b7e6efec34c6b77",
+     "name": "Nomenclaturas do Itaú (\"Resolvido\" vira \"Resultado\", mediador vira \"Sindicato\")",
+     "desc": "Com a Bárbara: ela vai trocar as nomenclaturas na configuração da Instituição do Itaú, que ficaram com os nomes padrão. Por exemplo, \"Resolvido\" deve se chamar \"Resultado\" (eles acharam que o nome \"Acordo\" não faz sentido) e mediador/conciliador para eles é o sindicato (ver o card da opção \"Sindicato\"). Ela também vai cadastrar as unidades que faltam e ajustar alguns nomes.\n\nFica aqui só como lembrete; a mudança é de configuração, não de código.\n\n---\nOrigem: transcrição da reunião com a Bárbara. Não está na \"Lista de feedbacks do Itaú\".",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c0a7af241a2471f9a8",
+     "name": "Casos só com o requerente como signatário padrão",
+     "desc": "Ter casos só com o requerente, que entra como signatário padrão e é o único a receber notificação. (Bárbara confirmou que consegue configurar)\n\nDa reunião com a Bárbara:\nCom a Bárbara (configuração). Eles reclamaram de ter que excluir duas pessoas ao enviar para assinatura eletrônica; ela explicou que agora não é obrigatório colocar todo mundo, e só o requerente assina.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 13, seção \"Permissões e assinantes\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756bf41fc97b7468ce792",
+     "name": "Opção \"Sindicato\" nas permissões e assinantes",
+     "desc": "Ter a opção \"Sindicato\". (Bárbara: corresponde a \"Conciliador/Mediador\", e ela vai renomear)\n\nDa reunião com a Bárbara:\nCom a Bárbara: é configuração de nomenclatura do Itaú (mediador/conciliador para eles é o sindicato), e ela vai trocar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 11, seção \"Permissões e assinantes\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756beb6589a91ea7681a2",
+     "name": "Motivos prontos para escolher na desistência",
+     "desc": "Na desistência, ter motivos prontos para escolher, por exemplo \"não assinou o termo\" e \"desistiu do acordo\".\n\nDa reunião com a Bárbara:\nHoje a desistência só tem o campo de texto do motivo; o reagendamento já tem opções e a desistência precisaria ter também. Exemplos citados: a pessoa cadastrou o caso, disse que iria, não apareceu e avisou que desistiu; fez a sessão e desistiu na hora; desistiu de assinar o acordo; só queria uma consulta (comum nas defensorias, em casos de família: entra porque já estava agendado, tira dúvidas, mas reatou e não quer mais o divórcio); mudou de ideia depois. Vale para o Itaú e para as defensorias.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 10, seção \"Aba \"Resolvido\" (termo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756bc867956a399a887c2",
+     "name": "Status \"agendamento pendente\" continua depois das assinaturas concluídas",
+     "desc": "Corrigir o status \"agendamento pendente\", que continua aparecendo depois que as assinaturas já foram concluídas.\n\nDa reunião com a Bárbara:\nNum dos casos testados com eles, a assinatura foi concluída e o caso continuou como agendado/agendamento pendente. A Bárbara notou que nesse caso o documento foi subido sem salvar antes se teve acordo ou não, então pode ter relação com o item 6. Mesmo assim, não faz sentido ter documento assinado e o caso não finalizado.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 4, seção \"Agendamento e calendário\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c4aaf16ab0398b37d6",
+     "name": "Tela quebra com zoom de 125-150% e o botão \"Abrir caso\" some",
+     "desc": "Corrigir o tamanho da tela: em 100% tudo fica pequeno demais, e em 125-150% o layout quebra e o botão \"Abrir caso\" some.\n\nDa reunião com a Bárbara:\nNo vídeo da reunião deu para ver: ao aumentar o zoom a tela fica distorcida e o botão de abrir o caso some.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 25, seção \"Visual e acessibilidade\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c5718e73a1013bda9c",
+     "name": "Clicar na variável insere no texto",
+     "desc": "Permitir que ao clicar em variável, ela seja integrada ao texto.\n\nDa reunião com a Bárbara:\nNa plataforma anterior, no modelo customizado, clicar na variável já a inseria no texto.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 27, seção \"Documentos\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c5c6e936d9ed097121",
+     "name": "Esconder \"variáveis disponíveis\" quando for \"enviar por arquivo\"",
+     "desc": "Remover o botão de \"variáveis disponíveis\" quando a opção selecionada for \"enviar por arquivo\".\n\nDa reunião com a Bárbara:\nA Bárbara notou durante a reunião: o botão só faz sentido no modelo customizado ou no termo escrito; com \"enviar por arquivo\" ninguém vai usar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 26, seção \"Documentos\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756be09952ae21711f0ef",
+     "name": "Confirmação mais visível de que o documento subiu",
+     "desc": "Deixar mais visível a confirmação de que o documento subiu. Hoje ela é discreta.\n\nDa reunião com a Bárbara:\nDisseram que a confirmação é tão pequena que quase não têm certeza se o documento subiu. Sugestão: algum quadro no caso que mostre os documentos adicionados.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 9, seção \"Aba \"Resolvido\" (termo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756bda45b613a7b98b177",
+     "name": "Documento já vem como termo positivo/negativo conforme o Sim/Não",
+     "desc": "Preencher automaticamente: ao marcar \"Sim\", o documento já vem como \"Termo positivo\" com a opção de acordo. Ao marcar \"Não\", já vem negativo. Hoje o sistema também não aceita a troca do nome depois, só guarda a primeira informação.\n\nDa reunião com a Bárbara:\nNa plataforma anterior, ao marcar que teve acordo, preencher o valor (por exemplo 5 mil) e salvar, o documento já vinha como termo positivo ou termo negativo (para eles, termo frutífero ou infrutífero). Hoje marcam e o documento vem como \"não acordo\"; se trocam para acordo, o nome continua \"não acordo\".\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 7, seção \"Aba \"Resolvido\" (termo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756bd4bf6798497439a93",
+     "name": "Exigir salvar acordo/não acordo antes de adicionar documento no Resolvido",
+     "desc": "Inverter a ordem dos botões: primeiro \"Adicionar documento\", \"Salvar\" por último. O fluxo que o time segue é termo → permissões → documento → assinantes → salvar. (Bárbara explicou que agora salvar e adicionar documento são etapas separadas, mas o pedido continua de pé) - isso eu não alteraria, porque melhora os bugs de status que eles criam. Porém, é necessário que salvem \"acordo/não acordo\" antes de subir os documentos para não ter risco dessa parte não ser clicada.\n\nDa reunião com a Bárbara:\nA Bárbara não quer inverter a ordem: separar o salvar do documento evitou as flutuações de status que eles criavam. O problema é que hoje dá para adicionar documento sem ter marcado se foi resolvido; sem obrigatoriedade, a pessoa vai direto ao documento e vão sobrar casos sem esse campo preenchido. Proposta dela: o botão de documento só fica habilitado depois de salvar Sim/Não. Depois disso eles podem trocar, excluir e assinar documentos sem mexer no que foi salvo.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 6, seção \"Aba \"Resolvido\" (termo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c614e6e778755c3f94",
+     "name": "Tipo \"primeira reunião/segunda reunião\" no agendamento",
+     "desc": "Poder selecionar a opção \"primeira reunião/segunda reunião\" no agendamento, igual tinha na plataforma anterior.\n\nDa reunião com a Bárbara:\nEles ficaram felizes de saber que vão poder ter mais de uma sessão no caso. O item 29 (deixar só essas opções) está em Pending Quote.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 28, seção \"Reunião\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756c34516cce41487cb03",
+     "name": "Aplicar o filtro sem precisar clicar em \"Filtrar\"",
+     "desc": "Aplicar o filtro sem precisar clicar em \"Filtrar\".\n\nDa reunião com a Bárbara:\nAntes era só escolher a unidade (por exemplo Protocolo) e a lista já filtrava. Eles têm cerca de 500 unidades. A Bárbara sugeriu tirar o botão \"Filtrar\" e deixar só o de limpar filtro.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 20, seção \"Cadastro (operação e protocolo)\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756bcf9dede2c1a75b9b3",
+     "name": "Lista única de casos agendados, sem divisão com/sem conciliador",
+     "desc": "Tirar a divisão \"com conciliador / sem conciliador\" e mostrar uma lista única de casos agendados. Quando o sindicato erra no cadastro, o caso some do filtro.\n\nDa reunião com a Bárbara:\nEles perguntaram por que as sessões vêm separadas e por que não veem a lista de todas juntas. Clicar para ver cada grupo é bom, mas teriam que fazer isso toda vez, em dias com dezenas de sessões. O pedido é mostrar todas as sessões, tenha ou não mediador. Relacionado ao card já feito \"Reuniões com mediador\" e \"reuniões sem mediador\".\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 3, seção \"Agendamento e calendário\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756bb528393bf617281d0",
+     "name": "Voltar o ícone de câmera no calendário para entrar na sessão",
+     "desc": "Voltar o ícone de câmera no calendário, que levava direto para a sala do Teams. Eles não conseguem clicar para entrar na sessão pelo calendário.\n\nDa reunião com a Bárbara:\nNa plataforma anterior eles abriam o calendário, clicavam no link e entravam. A Bárbara lembra de ter visto o ícone de câmera na plataforma nova, mas ao mostrar para eles ele não estava mais lá. Hoje precisam abrir caso a caso para achar o agendamento e entrar, com sessões de 15 min o dia inteiro. Pode ser o ícone de câmera ou um texto \"link\", algo fácil de achar.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 2, seção \"Agendamento e calendário\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6b0756bb94e2fa9b5628d5ec",
+     "name": "Digitar o horário no agendamento (ou horários de 15 em 15 min)",
+     "desc": "Deixar digitar o horário no agendamento, ou trazer os horários fixos de 15 em 15 min. A barra de rolagem atrapalha porque todo agendamento é feito em intervalos de 15 min.\n\nDa reunião com a Bárbara:\nO campo de hora só deixa escolher rolando a barra e não aceita digitação. Eles fazem quatro sessões por hora, o dia inteiro, então agendar rolando fica muito ruim. Sem mouse (por exemplo, no notebook em viagem) não dá nem para rolar. Para a Bárbara, deixar digitar é o mínimo; os horários de 15 em 15 min seriam ainda melhores.\n\n---\nOrigem: \"Lista de feedbacks do Itaú\" da Bárbara, item 1, seção \"Agendamento e calendário\". Contexto tirado da transcrição da reunião com a Bárbara.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46cb99135c41d51c96ad",
+     "name": "Subir vários documentos de uma vez e agrupar para assinatura",
+     "desc": "Ser possível subir mais de um documento por vez em documentos e ser possível agrupá-los para assinar.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46c9cf4e8ca5216e323b",
+     "name": "Registrar desistência e reagendamento antes da sessão",
+     "desc": "Ser possível registrar a desistência e o reagendamento antes da sessão:\nHoje é necessário aguardar o formulário de pós sessão para indicar se o caso foi reagendado, de forma que fique o registro nos relatórios.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: image51.png.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46c582ee4205b2bb2f9c",
+     "name": "Recados pelo magic link só para o mediador",
+     "desc": "Recados com o Magic link ser possível falar apenas com o mediador. Hoje por padrão a parte manda a mensagem para solicitante/solicitado e mediador.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46cb17b98b8727b10a1b",
+     "name": "Cadastrar administrador como mediador",
+     "desc": "Na plataforma atual não é possível cadastrar um administrador como mediador (na versão antiga pode):\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: image52.png.",
+     "checklists": []
+    },
+    {
+     "id": "6b06e7a406419b2b58c70296",
+     "name": "Arquivo do caso novo some quando a página pede algo pendente",
+     "desc": "Uma coisa que eu percebi com o formulário deles é que se a página pedir para preencher algo pendente o arquivo que carregou some. Tem como acertar isso?\n\n---\nOrigem: Slack da Bárbara, 25/11.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46c5fcd753b74d988164",
+     "name": "Configuração da aba de Recursos sumiu",
+     "desc": "Não tem mais a configuração da aba de recursos:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: image4e.png, image4f.png, image50.png.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46cf02852ebf6688939c",
+     "name": "Canal de notificação da parte exige o dado correspondente",
+     "desc": "É possível cadastrar a parte com a notificação a ser enviada por e-mail, sendo que ela possui número de telefone cadastrado. Parametrizar para que a notificação que foi tickada no cadastro tenha o preenchimento obrigatório. E, nos casos que não tem dados, não pode ser tickada a notificação.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: image54.png.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46cd33b3a82fd0139657",
+     "name": "Conciliador sem e-mail: e-mail obrigatório",
+     "desc": "É possível cadastrar conciliador sem dado de e-mail e telefone. Precisa ser mantida a obrigatoriedade do conciliador com e-mail, porque ele precisa acessar a plataforma para enviar documentos, acessar o link e etc:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: image53.png.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46d2f7dd3ff05d0db929",
+     "name": "Mostrar o celular na busca de partes, como o e-mail",
+     "desc": "Pode aparecer o número de celular do mesmo jeito que aparece o e-mail para quem está cadastrando conseguir confirmar que é a pessoa certa?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: image56.png.",
+     "checklists": []
+    },
+    {
+     "id": "6aff46d1d14b812752e15dae",
+     "name": "\"Enviar para assinatura eletrônica\" marcado por padrão no Resolvido",
+     "desc": "Na aba de resolvido, vir tickado por padrão o botão de “enviar para assinatura eletrônica”\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 18/11. Destaque: nenhum. Imagens: image55.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc993c536d21dbdb64d56a",
+     "name": "Campo de usuários impactados (solicitante/solicitados)",
+     "desc": "Pode ter um campo aqui de usuários impactados também?\n(solicitante/solicitados)\n\nAs DP’s precisam indicar quantas pessoas elas atendem por período\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 11/10 (no documento; provavelmente 11/11). Destaque: nenhum. Imagens: image63.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98e18a5580bcae51b27f",
+     "name": "Acesso como anfitrião não aparece para o perfil adm no agendamento",
+     "desc": "Em agendamento, não aparece o acesso como anfitrião pro perfil de adm (barbara.duarte@mediacaonline.com):\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: nenhum. Imagens: image10.png, image11.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad20f3bf3c3bcd26030f",
+     "name": "Excluir agendamento pelo backoffice não atualiza o status do caso",
+     "desc": "Bárbara: se remove um agendamento pelo backoffice, ele some do caso, mas o status não muda.\n\nNada recalcula o status quando a Agenda é excluída pelo admin.\n\n---\nOrigem: conversa no Slack com a Bárbara, 09/11/2026.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad20b488a6f18815558e",
+     "name": "Negociação: \"Sua proposta foi enviada\" aparece para quem não enviou",
+     "desc": "Quem é do mesmo polo mas não enviou a proposta vê \"Sua proposta foi enviada\", o que confunde. Trocar pra mostrar quem enviou.\n\nO texto continua igual em templates/public/partials/negociacao.html.\n\n---\nOrigem: conversa no Slack com a Bárbara, 30/10/2026. Caso de exemplo: ID 1538.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9947b55becc8991f0b4f",
+     "name": "Variáveis da negociação assíncrona estão faltando",
+     "desc": "Está faltando as variáveis de negociação assíncrona:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 12/11. Destaque: nenhum. Imagens: image69.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad20c8efea81b15f8b2c",
+     "name": "Calendário: escolher um mês passado sem voltar mês a mês",
+     "desc": "Bárbara pediu um jeito de selecionar meses passados lá em cima, sem ficar passando mês a mês.\n\nAs setas de semana entraram (card em Done), mas a navegação continua só com as setas e \"Hoje\".\n\n---\nOrigem: conversa no Slack com a Bárbara, 10/11/2026.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99372a91a9d3ddce4b15",
+     "name": "Atalho para pegar documento assinado/resolvido",
+     "desc": "tem como colocar um atalho para pegar documento assinado/resolvido? É uma das coisas que os chefes/coordenadores mais fazem\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 11/10 (no documento; provavelmente 11/11). Destaque: nenhum. Imagens: image60.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99492dfdfefdd3d46eba",
+     "name": "Número do processo/assunto no card do caso (ID aparece duas vezes)",
+     "desc": "Estou sentindo falta do número do processo/assunto no card principal e quando abre (precisará abrir o card para ver):\nComo aparece o ID duas vezes, uma podia ser o ID de identificação da plataforma e o outro o número do processo/título:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 12/11. Destaque: nenhum. Imagens: image70.png, image71.png, image72.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc993a3d8e65c9fc057af5",
+     "name": "Ajustar o texto do \"depoimento\" do formulário pós-sessão",
+     "desc": "Pode ajustar o texto do “depoimento” do formulário pós sessão?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 11/10 (no documento; provavelmente 11/11). Destaque: nenhum. Imagens: image62.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9935bb902ced247e053a",
+     "name": "Descrição das sessões agendadas está cortando",
+     "desc": "A descrição das sessões agendadas está cortando:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 11/10 (no documento; provavelmente 11/11). Destaque: nenhum. Imagens: image59.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99416b6ebb09574b11d8",
+     "name": "Status da operação deve refletir todos os status da plataforma",
+     "desc": "O status da operação pode refletir todos os status da plataforma?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 12/11. Destaque: nenhum. Imagens: image66.png, image67.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc994d49a976c4c6f4bea5",
+     "name": "Formulário de cadastro do Itaú (campo \"Objeto\" e upload de arquivo)",
+     "desc": "Está faltando o formulário do cadastro do Itaú:\nObjeto:\nHoras Extras (7ª e 8ª)\n\nHoras Extras (Recálculo das horas pagas durante contrato de trabalho com divisor 180)\n\nHoras Extras (Além da 8ª hora)\n\nHoras Extras (Além da 6ª hora)\n\nHoras Extras (Intervalo Intrajornada)\n\nHoras Extras (Intervalo da Mulher)\n\nHoras Extras (Sobreaviso)\n\nDiferenças Salariais (Equiparação)\n\nDiferenças Salariais (Substituição)\n\nDiferenças Salariais (Desvio de Função)\n\nDiferença de Caixa\n\nReembolso km\n\nAdicional de Transferência\n\nDevolução de Descontos Indevidos\n\nIndenização por Danos Morais (Assédio)\n\nIndenização por Doença Ocupacional\n\nIndenização de Estável\n\nPLR\n\nOutros\n\n+ o botão de subir o arquivo  \n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 16/11. Destaque: nenhum. Imagens: image73.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc994ea3fe5f41fcbefffb",
+     "name": "Atalho para as abas de videoconferência e documentos",
+     "desc": "atalho para acesso às abas de videoconferência e documentos:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 17/11. Destaque: nenhum. Imagens: image74.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc993efe2924b88fd42948",
+     "name": "Botão de desistência (e opção no formulário pós-sessão)",
+     "desc": "Tem como adicionar um botão de desistência aqui?\nNão sei se lembra daqueles casos que o Itaú precisava mandar o termo e depois a pessoa desistia e ficava em um limbo, porque não tinha como enquadrar direito e voltava para caso agendado sem agendamento. Isso acontece também com as DP’s que as pessoas chegam na sessão, mas às vezes retomaram o relacionamento e desistiram.\nEntão, têm esses casos de ter sessão ou movimentação que a pessoa desiste depois e não temos onde enquadrar. Acho que seria ideal ter esse quadradinho para encaixarmos esses casos e puxar no relatório.\nAcho que no formulário de pós-sessão poderia ter essa opção de desistência também:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 12/11. Destaque: nenhum. Imagens: image64.png, image65.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afcbef56dfcce7e1d7f1723",
+     "name": "Admin pode retornar à esteira um caso com assinatura pendente",
+     "desc": "Caso parado em \"Caso com assinatura pendente\" (por exemplo o limbo de minuta do Itaú, quando a parte desiste depois do termo) pode voltar para a esteira pelo admin, na seção \"Resolvido\" do caso.\n\n---\nOrigem: git (não está no documento nem na conversa do Slack), 17/11/2026. PR 153.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1ffb832884a677a9c0",
+     "name": "Data e hora dos avisos no formato \"dd/mm/aaaa às HH:MM\"",
+     "desc": "Bárbara achou feio o \"22/11/2026 10:00\" no aviso de reagendamento e pediu \"22/11/2026 às 10:00\" em todos os avisos.\n\n---\nOrigem: conversa no Slack com a Bárbara, 13/11/2026. PR 149.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1f5d125c600569cc6a",
+     "name": "Abas e rótulos dos relatórios alinhados, sem rolagem",
+     "desc": "As abas dos relatórios quebram em duas linhas alinhadas em vez de rolar, e os rótulos desalinhados da tabela foram ajustados.\n\n---\nOrigem: conversa no Slack com a Bárbara, 11/11/2026. PR 144.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1ee3f41621a6a476a3",
+     "name": "Link da Central de Atendimento redireciona para a central de ajuda",
+     "desc": "O link da Central de Atendimento que ia no WhatsApp estava errado. Bárbara avisou que a central antiga morreu e hoje usam os contatos do suporte.\n\n/central_atendimento agora redireciona pra central de ajuda.\n\n---\nOrigem: conversa no Slack com a Bárbara, 10/11/2026. PR 135.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1e2ecbeeaf60038346",
+     "name": "Visão geral dos relatórios refeita",
+     "desc": "Indicadores de resultado, comparação com o período anterior, casos por unidade, funil, tempo médio por etapa, casos por origem, natureza e tipo, e filtro clicando no gráfico. A pedido da Bárbara saiu o gráfico por mediador, que já existe na aba \"Por mediador\".\n\nTeste de desempenho com 50 mil casos sintéticos: 3 anos em 0,2 s.\n\n---\nOrigem: conversa no Slack com a Bárbara, 11/11/2026. PR 141.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1d6197cb73ff1fbdb3",
+     "name": "Variável {processo} usa o assunto do caso, não o ID",
+     "desc": "Bárbara: no {processo} estava indo o ID do caso, que as partes não conhecem. Tem que ser o campo de assunto/processo (divórcio, guarda nas defensorias, número do processo quando é processual).\n\nCorrigido e confirmado pela Bárbara no mesmo dia.\n\n---\nOrigem: conversa no Slack com a Bárbara, 05/11/2026. PR 121.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1d04fe7f497a74dbf3",
+     "name": "Comunicação com tipo repetido na unidade avisa qual já existe",
+     "desc": "Bárbara não conseguia salvar a carta convite nas Comunicações. A unidade já tinha uma comunicação do mesmo tipo e a tela travava com erro 500.\n\nAgora a tela mostra qual comunicação já existe, pra editar essa.\n\n---\nOrigem: conversa no Slack com a Bárbara, 30/10/2026. PR 113.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1cd0e70f71e8664728",
+     "name": "Modal do conciliador mostra as unidades habilitadas",
+     "desc": "Bárbara: o perfil de conciliador não mostrava as unidades habilitadas. O adm deve ver todas, com as que ele não administra em cinza.\n\nO modal agora mostra e grava as unidades habilitadas.\n\n---\nOrigem: conversa no Slack com a Bárbara, 28/10/2026. PR 107.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1c8461c3153a8d61a9",
+     "name": "Lista de administradores mostra todos e acinzenta quem não pode editar",
+     "desc": "Bárbara: o adm deveria ver todos os administradores das unidades, mesmo sem poder alterar, pra não tentarem cadastrar o mesmo perfil várias vezes.\n\nO admin vê todos, com quem ele não pode editar acinzentado. Admin local não vê super-administradores.\n\n---\nOrigem: conversa no Slack com a Bárbara, 28/10/2026. PRs 106 e 108.",
+     "checklists": []
+    },
+    {
+     "id": "6afcad1be0e009bd2d4cf863",
+     "name": "Parte não cadastra caso; novo caso e troca de unidade seguem a Instituição",
+     "desc": "Bárbara: o perfil da parte estava permitindo o cadastro de casos. A tela de novo caso não tinha restrição nenhuma, qualquer usuário logado criava caso.\n\nAgora criar caso e trocar a unidade seguem o \"Quem pode cadastrar casos\" da Instituição, e parte não troca unidade.\n\n---\nOrigem: conversa no Slack com a Bárbara, 28/10/2026. PR 105.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9945d5efd25db349401b",
+     "name": "Cadastrar o WhatsApp dos recados",
+     "desc": "```\nPrecisa cadastrar whatsapp dos recados:\n\nOlá, {destinatário}!\nVocê tem uma nova mensagem da {instituicao} no chat do seu caso {processo}.\nPara ler e responder, acesse: {link}\nEm caso de dúvidas, fale com o suporte:\n (11) 91290-2167 | suporte@mediacaonline.com\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 12/11. Destaque: nenhum. Imagens: image68.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99457f42adfc0c191488",
+     "name": "Mensagens de reagendamento (WhatsApp, SMS, e-mail)",
+     "desc": "```\nMensagens de reagendamento:\nWhatsApp\nOlá, {destinatario}!\n\nSua sessão com a {instituicao} foi reagendada para {data_hora}.\n\nPelo link você pode entrar na videoconferência no dia da sessão, falar com a {instituicao} e enviar documentos: {link}\n\nEm caso de dúvidas, fale com o suporte:\n(11) 91290-2167 | suporte@mediacaonline.com\n\nSMS\nOlá, {destinatario}! Sua sessão com a {instituicao} foi reagendada para {data_hora}. Acesse a sessão, fale conosco e envie documentos em: {link}. Dúvidas: (11) 91290-2167\n\nE-mail\nAssunto: {instituicao}: Sua sessão foi reagendada para {data_hora}\nOlá, {destinatario},\n\nSua sessão com a {instituicao} foi reagendada para {data_hora}.\n\nPelo link você consegue:\n- entrar na videoconferência no dia da sessão\n- falar com a {instituicao}\n- enviar documentos\n\nAcesso: {link}\n\nEm caso de dúvidas, fale com o nosso suporte:\nWhatsApp: (11) 91290-2167\nE-mail: suporte@mediacaonline.com\n\nAtenciosamente,\nEquipe {instituicao}.\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 12/11. Destaque: nenhum. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9939c4ac9fd8cba14db0",
+     "name": "Remover a barra de rolagem dos relatórios",
+     "desc": "remover barra de rolagem dos relatórios:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 11/10 (no documento; provavelmente 11/11). Destaque: verde. Imagens: image61.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99341c180d4885a7d39b",
+     "name": "Tipo do caso: escrever apenas \"Facilitado\"",
+     "desc": "estar escrito apenas a palavra “facilitado”:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 11/10 (no documento; provavelmente 11/11). Destaque: nenhum. Imagens: image58.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99317326e6ef7da2cd0e",
+     "name": "Lembrete de WhatsApp com os mesmos dados da carta convite",
+     "desc": "O lembrete de whatsapp pode conter os mesmos dados que a carta convite no expandido?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 11/10 (no documento; provavelmente 11/11). Destaque: verde. Imagens: image56.png, image57.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc992ef919c078284f1f5b",
+     "name": "Data e hora clicáveis em \"novos agendamentos\" e \"agendamento do caso\"",
+     "desc": "deixar o botão de data e hora clicável em “novos agendamentos” e “agendamento do caso”:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 11/10 (no documento; provavelmente 11/11). Destaque: verde. Imagens: image54.png, image55.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc992b3fb6554a0357eece",
+     "name": "\"Reuniões com mediador\" e \"reuniões sem mediador\"",
+     "desc": "Aqui pode ser “reuniões com mediador” e “reuniões sem mediador”?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: verde. Imagens: image52.png, image53.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9926ded1cfb842d6c48f",
+     "name": "Edição de perfil habilitada para os usuários",
+     "desc": "Edição de perfil ser habilitada pros usuários:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: verde. Imagens: image49.png, image50.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc992489930b3b9bd31805",
+     "name": "Legenda do \"status operação\" padronizada e visão por unidade nos relatórios",
+     "desc": "Na visão geral dos relatórios, o “status operação” é o único que está com a legenda do lado. Pode deixar padronizado?\nTem como adicionar uma visão também dos casos cadastrados por unidade? Acordos e ausência de acordo por unidade?\nDeixo como exemplo o bi da DPEPR aqui: Microsoft Power BI\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: verde. Imagens: image48.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9923e5520e335ba156b2",
+     "name": "Retirar a barra de rolagem do caso e deixar os botões",
+     "desc": "barra de rolagem do caso pode ser retirada e deixarmos os botões?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: verde. Imagens: image47.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9921b0b7f328b70911f7",
+     "name": "Logo da MOL",
+     "desc": "tem como colocar o logo da mol aqui?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: verde. Imagens: image46.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9920e43243e22d76e46f",
+     "name": "Nome na aba do navegador deveria ser o da instituição, não \"acordos saas\"",
+     "desc": "Muda a logo da URL, mas o nome permanece acordos saas. Acho que deveria ser o nome da instituição:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção Alterações que podem vir depois. Destaque: amarelo. Imagens: image45.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99175fa5cd7c7a9409e9",
+     "name": "Seta para trocar de semana no calendário",
+     "desc": "Inserção de seta para alteração de semana no calendário:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 10/11. Destaque: verde. Imagens: image39.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99158f4a12d479908184",
+     "name": "Ajuste de tela: tabela de histórico de alterações",
+     "desc": "ajuste de tela:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 10/11. Destaque: verde. Imagens: image38.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9914115accc7b94d77e6",
+     "name": "Ajuste de nome: unidades cortadas no gráfico \"Envios por unidade\"",
+     "desc": "ajuste de nome:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 10/11. Destaque: verde. Imagens: image37.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99129379aeb53af07a4f",
+     "name": "Dois botões de abrir caso",
+     "desc": "Dois botões de abrir caso:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image36.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99101abe2efb397f4efd",
+     "name": "Correção de grade visual do relatório de comunicações",
+     "desc": "Correção de grade visual do relatório de comunicações:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image35.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc990ef484830e6fba1d37",
+     "name": "Exportação em xlsx e csv para todos os relatórios",
+     "desc": "Exportação em xlsx e csv para todos os relatórios:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image34.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc990b9fa59363cbf192b3",
+     "name": "Nomes na plataforma e no link mágico não seguem o padrão da Instituição",
+     "desc": "Os nomes na plataforma e link mágico não estavam seguindo o padrão configurado em instituição:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image32.png, image33.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9909091618a657dc4feb",
+     "name": "Botões \"extrajudicial\" e \"pessoa física\" só ficam clicáveis depois de outro",
+     "desc": "Na criação de caso somente era possível clicar no botão “extrajudicial” se clicasse no botão “pré-processual” ou “processual” primeiro. O mesmo acontece com o botão “pessoa física” que só fica clicável depois do botão “pessoa jurídica” ser clicado:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image31.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99066a5e2758277757a6",
+     "name": "Grades mais proporcionais e separação de casos com e sem acordo negociado",
+     "desc": "Tem como ajustar para essas grades ficarem com os quadradinhos mais proporcionais nas duas linhas?\n\nsugestão: Inclusive, seria bem útil se tivesse essa separação pros casos de acordo negociado e sem acordo negociado. Ambos juntam-se ao geral, mas depois é bem ruim de achar os casos negociados dentro da plataforma.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image29.png, image30.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9904bf11c21fc8891586",
+     "name": "Histórico de alteração de signatários sem telefone, contato ou nome",
+     "desc": "No histórico, quando a alteração de signatários não fica o histórico com o registro de telefone, contato ou nome de quem foi removido ou adicionado:\nNós temos esse registro?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image28.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99033fabd91d6895f033",
+     "name": "Limite no assunto para não cortar o link da carta convite/magic link",
+     "desc": "Tem que colocar limite no assunto para não cortar o link da carta convite/magic link:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image27.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc99018472686422e9db1c",
+     "name": "Alteração de unidade em massa (pago pelo Itaú na plataforma antiga)",
+     "desc": "Outro ponto importante. Nao existe na plataforma nova o botão de alteração de unidade massiva. Isso foi pedido e pago pelo Itaú para a plataforma antiga.\nAcho que seria interessante se ele ficasse com o rol de unidades quando selecionasse vários casos, junto com o botão de comunicar partes:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image26.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc9900e7b1b3fdee78318d",
+     "name": "É possível editar o e-mail de usuário adm",
+     "desc": "é posível editar e-mail de usuário adm:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image25.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98febe983730f3051880",
+     "name": "QR code aparece sem agendamento",
+     "desc": "Mostrando QR code sem a existência de agendamento:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image24.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98fc04ea09c6b0f4171e",
+     "name": "\"Texto enviado\" cortado no relatório de comunicações",
+     "desc": "Está cortando o “texto enviado” do relatório de comunicações:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image23.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98f989cfdd5afe552cd7",
+     "name": "Erro na subida de base quando a segunda pessoa não tem e-mail",
+     "desc": "Erro na subida de base:\nO sistema não reconhece que não tem e-mail para segunda pessoa.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image21.png, image22.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98f7975d52b0faf1459d",
+     "name": "Terceira opção além de mediado/conciliado na criação do caso (tratativa/facilitado)",
+     "desc": "Aqui na criação do caso obrigatoriamente precisa marcar mediado/conciliado. Nem todos os casos precisam ser mediados/conciliados, porque podem ser de assíncrona, podem ser arbitrados ou podem não querer dar esse título. Acho que deveria ter um terceiro botão:\n\nem minhas conversas com o Claude e que eu mais gostei surgiu tratativa/facilitado\n\nPercebi que apesar de termos colocado isso para ajudá-los a rastrear não foi inserido isso no relatório. Acho que pode ser um dos campos do “Analítico”.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image20.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98f57d080fcf0a6e1ff9",
+     "name": "Botão \"ingressar na videoconferência\" no magic link",
+     "desc": "Está faltando o botão “ingressar na videoconferência” na carta conite ou no magig link:\n(prefiro no magiclink)\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image19.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98f318e6eb036383beb9",
+     "name": "Numeração do caso (001417) deveria ser o número do processo/assunto",
+     "desc": "O ideal seria que a numeração 001417 na verdade fosse o número do processo/assunto do caso:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image18.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98f2c9a6adea4aff61f1",
+     "name": "Transcrições sigilosas não devem aparecer para as partes",
+     "desc": "Por ser sigiloso, a transcrição do chat, da videoconferência e etc não deveriam aparecer para as partes:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image17.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98ef3f255d700d275908",
+     "name": "Minuta negativa aparece para Acordo/Não Acordo e Redesignação",
+     "desc": "A minuta enquadrada como negativa aparece para Acordo/Não Acordo e Redesignação (deveria aparecer apenas como Não Acordo):\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: image16.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98eeac1d01ac13d459d9",
+     "name": "Arquivos de gravação não são puxados (ID 1417)",
+     "desc": "Não está puxando os arquivos de gravação (ID 1417)\n\n> Comentário de Bárbara da Silva Lima Duarte em 09/11/2026: Carlos já resolveu e colocou para funcionar para Meet e Teams (ainda não consegui testar o Teams)\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98edd3d352aa1b6953b0",
+     "name": "Extrato de casos baixa, mas o arquivo não abre (ID 1417)",
+     "desc": "Testei o dowload do extrato de casos: https://trial.mediacaonline.com/gestao/caso/documento/c79622b2-3b1c-42b0-a8a4-41e631f2c76a/baixar/ (ID 1417)\n\nOs arquivos baixam, mas não é possível abrir. Dá erro.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 09/11. Destaque: verde. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98ec865545fe073321c3",
+     "name": "Mensagem de sessão cancelada não chegou (ID 1415)",
+     "desc": "Chegou a carta convite, mas não chegou a mensagem de sessão cancelada do 1415:\n\n> Comentário de Bárbara da Silva Lima Duarte em 12/11/2026: Verificar se está chegando a mensagem de cancelamento de sessão.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 06/11. Destaque: nenhum. Imagens: image15.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98eab7b500915cc35401",
+     "name": "Gravação do ID 1417 não foi puxada",
+     "desc": "Quanto tempo demora para puxar a gravação? Não puxou a gravação do ID 1417\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 06/11. Destaque: verde. Imagens: image14.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98e8fe068e5e76d308a1",
+     "name": "Mensagens de proposta recusada (WhatsApp/e-mail, SMS)",
+     "desc": "```\nRecusa:\nWhatsApp/email:\nOlá, {destinatario}!\nTemos uma atualização sobre o seu processo {processo}, que está em negociação com a {instituicao}.\nA proposta de acordo foi recusada, mas a conversa não acabou: você ainda pode enviar uma contraproposta. Envie sua proposta pelo link: {link}\nDúvidas? Fale com o suporte:\nWhatsApp: (11) 91290-2167\nE-mail: suporte@mediacaonline.com\nAtenciosamente,\n{instituicao}\n\nSMS:\nOla, {destinatario}. A proposta de acordo do processo {processo} foi recusada. Envie contraproposta em: {link} Duvidas: (11) 91290-2167\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 04/11. Destaque: verde. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98e8aecdbf8fe8655aec",
+     "name": "Botões de agendar e carta convite não funcionam como atalhos",
+     "desc": "Botão de agendar/carta convite não funcionam como atalhos:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 05/11. Destaque: verde. Imagens: image13.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98e776f4dbcde99c5b57",
+     "name": "Mensagens de proposta aceita (e-mail/WhatsApp, SMS)",
+     "desc": "```\nProposta aceita:\nEmail/WhatsApp:\nOlá, {destinatario}!\nA proposta de acordo do processo abaixo foi aceita:\nProcesso: {processo}\nSolicitante: {solicitante}\nSolicitado(a): {solicitado}\nAgora faltam só três passos para finalizar, e você faz tudo pelo mesmo link:\n- Preenchimento da minuta: qualquer uma das partes pode preencher.\n- Validação: a outra parte revisa e confirma o termo.\n- Assinatura: feita eletronicamente pela Clicksign. Fique de olho no seu e-mail, inclusive no spam.\nPrecisa combinar algum detalhe com a outra parte, como dados bancários? É só mandar uma mensagem pela própria página. Acesse para finalizar o acordo: {link}\nDúvidas? Fale com o suporte: (11) 91290-2167 | suporte@mediacaonline.com \nAtenciosamente,\n{instituicao}\n\nSMS:\n{instituicao}: proposta aceita no processo {processo}! Acesse para finalizar o acordo: {link} Duvidas? (11) 91290-2167\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 04/11. Destaque: verde. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98e65622fb90dc310b04",
+     "name": "Mensagens de nova proposta (e-mail, WhatsApp, SMS)",
+     "desc": "```\nAtualização de propostas:\nE-mail\nAssunto: Nova proposta de acordo no processo {processo}\nOlá, {destinatario}!\nHá uma nova proposta de acordo aguardando a sua análise:\nProcesso: {processo}\nSolicitante: {solicitante}\nSolicitado: {solicitado}\nPelo link você pode ver os detalhes da proposta, aceitá-la ou enviar uma contraproposta. Se quiser alinhar algum ponto com a outra parte, também pode mandar uma mensagem pela própria página.\nAcesse para avaliar a proposta: {link}\nDúvidas? Fale com o suporte: (11) 91290-2167 | suporte@mediacaonline.com\nAtenciosamente,\n {instituicao}\n\nWhatsApp\nOlá, {destinatario}!\nHá uma nova proposta de acordo aguardando a sua análise:\nProcesso: {processo}\nSolicitante: {solicitante}\nSolicitado: {solicitado}\nPelo link você pode ver os detalhes, aceitar a proposta ou enviar uma contraproposta. Se precisar alinhar algo com a outra parte, é só mandar uma mensagem pela própria página.\nAcesse para avaliar: {link}\nDúvidas? Fale com o suporte: (11) 91290-2167 | suporte@mediacaonline.com\nAtenciosamente,\n{instituicao}\n\nSMS\n{instituicao}: nova proposta de acordo no processo {processo}. Acesse para avaliar: {link} Duvidas? (11) 91290-2167\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção 04/11. Destaque: verde. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98e48ac29749752fe96d",
+     "name": "Nomes cortando no relatório de comunicações",
+     "desc": "Pode ajustar os nomes cortando no relatório de comunicações?\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: image12.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98e158caf717dbc44e08",
+     "name": "WhatsApp de lembrete de uma hora antes da sessão",
+     "desc": "```\nMensagem lembrete uma hora whatsapp:\nOlá {destinatario}\nLEMBRETE: A sessão online agendada para {data_hora} do processo {processo} com a {instituicao} será em 1 HORA.\n\nAcesse a videoconferência no link: {link}\n\nEm caso de dúvidas, entre em contato conosco pelo WhatsApp (11) 95083-2414 e e-mail suporte@mediacaonline.com.\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98dedd3949fe4c821600",
+     "name": "Carta convite da síncrona não veio automaticamente",
+     "desc": "Carta convite da síncrona não veio automaticamente:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: image8.png, image9.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98dc4d5cddf690de46aa",
+     "name": "Tela de erro ao cadastrar caso no perfil adm",
+     "desc": "Quando cadastro casos no perfil adm (barbara.duarte@mediacaonline.com) aparece a seguinte mensagem de erro:\nNas duas criações de caso apareceu a tela de erro, apesar de termos conseguido criar o caso/agendamento\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: image7.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98db304a5b9973537d00",
+     "name": "WhatsApp do NPS e link do NPS",
+     "desc": "```\nWhatsApp NPS:\nOi, {destinatario}! 👋\nQueremos saber como foi sua experiência com a {instituicao}.\nVocê pode dar uma nota de 0 a 10 e contar, com suas palavras, o que gostou e o que podemos melhorar. Elogio, crítica ou sugestão, tudo ajuda! 💬\nLeva menos de 1 minuto 👇\n{link}\nObrigado por dividir com a gente!\nO link do NPS está disponível? (na demo funcionava)\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: nenhum. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98db2d1e4c0b7e800709",
+     "name": "WhatsApp de lembrete da negociação assíncrona",
+     "desc": "```\nInserção/configuração de mensagem de whatsapp de lembrete da assíncrona. (existe, mas não sei o nome do template)\n\nSugestão de mensagem:\nOlá, {destinatario}! \nLembramos que o prazo para negociação do processo *{processo}*, referente a *{{assunto}}*, vence em *{validade_negociacao}*. Para consultar a proposta e concluir a negociação, acesse: {link} \nApós essa data, a proposta não estará disponível. \n_Mensagem automática, não é necessário responder. _\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: nenhum. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98d88aaee2cfcb3898b7",
+     "name": "Mensagem de atualização (novas mensagens) chega só por e-mail: configurar WhatsApp",
+     "desc": "```\nChega mensagem de atualização (recebimento de mensagens) apenas por e-mail:\nPrecisa ser configurada a mensagem de whatsapp:\nSugestão de mensagem: Olá, {destinatario}. Você recebeu uma nova mensagem de {instituicao} no chat. Visualize no seguinte link: {link}\n```\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: image5.png, image6.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98d7a3fe5f41fcbe4fa9",
+     "name": "Não chegou a mensagem de contraproposta e recusa",
+     "desc": "Não chegou a mensagem de contraproposta e recusa para mim\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98d73c6c4d8d52b58f00",
+     "name": "Carta convite de negociação deve direcionar para propostas",
+     "desc": "A carta convite de negociação pode direcionar para propostas como na outra? Está abrindo o caso e o botão de propostas fica escondido.\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: nenhuma.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98d5c128a6cda4b06300",
+     "name": "Entrada alinhada com os demais termos do acordo e dois pontos depois dos nomes",
+     "desc": "Entrada alinhada com os demais termos do acordo:\nDois pontos depois dos nomes “Valor total”; “Sobre a proposta”, Obrigação de fazer” e “entrada”\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: image4.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98d389f745a3b9f4f914",
+     "name": "Carta convite não é enviada automaticamente",
+     "desc": "Carta convite não é enviada automaticamente:\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: verde. Imagens: image3.png.",
+     "checklists": []
+    },
+    {
+     "id": "6afc98d17b49d3df48b5b350",
+     "name": "Caso assíncrono com agendamento não envia carta convite em nenhuma modalidade",
+     "desc": "Tem como cadastrar um caso como assíncrona e agendamento ao mesmo tempo. Quando ambas as opções são escolhidas não existe o envio de carta convite para nenhuma das modalidades (síncrona e assíncrona):\n\n---\nOrigem: documento \"Ajustes - Plataforma nova\", seção sem data. Destaque: nenhum. Imagens: image2.png.",
+     "checklists": []
+    }
+   ]
+  }
+ ]
+}
