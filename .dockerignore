@@ -1,0 +1,8 @@
+.git
+.claude
+.DS_Store
+data
+node_modules
+*.db
+*.db-*
+.env.fly

@@ -2,6 +2,7 @@ import http from "node:http";
 import { createReadStream, existsSync, statSync, mkdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { timingSafeEqual } from "node:crypto";
 import { openDb, repo, newId, ATTACHMENTS_DIR } from "./db/index.js";
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "public");
@@ -11,8 +12,20 @@ const MAX_UPLOAD = 25 * 1024 * 1024;
 const INLINE_TYPES = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "application/pdf", "text/plain"]);
 const STATIC_TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
 
+const AUTH_USER = process.env.AUTH_USER || "admin";
+const AUTH_PASSWORD = process.env.AUTH_PASSWORD || "";
+
 const db = openDb();
 const r = repo(db);
+
+function authorized(req) {
+  if (!AUTH_PASSWORD) return true;
+  const [scheme, encoded] = (req.headers.authorization || "").split(" ");
+  if (scheme !== "Basic" || !encoded) return false;
+  const given = Buffer.from(encoded, "base64");
+  const expected = Buffer.from(`${AUTH_USER}:${AUTH_PASSWORD}`);
+  return given.length === expected.length && timingSafeEqual(given, expected);
+}
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -191,6 +204,11 @@ function serveStatic(url, res) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
+  if (url.pathname === "/healthz") return send(res, 200, { ok: true });
+  if (!authorized(req)) {
+    res.writeHead(401, { "WWW-Authenticate": 'Basic realm="NotTrello", charset="UTF-8"', "Content-Type": "text/plain" });
+    return res.end("Authentication required");
+  }
   try {
     if (!url.pathname.startsWith("/api/")) {
       need(req.method === "GET" || req.method === "HEAD", 405, "Method not allowed");
