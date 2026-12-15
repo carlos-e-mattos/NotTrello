@@ -5,58 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NotTrello</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body>
-<header class="topbar">
-  <select id="board-select" aria-label="Board"></select>
-  <button id="new-board">+ New board</button>
-  <h1 id="board-name" contenteditable="true" spellcheck="false"></h1>
-  <input id="search" type="search" placeholder="Filter tickets">
-  <div class="actions">
-    <button id="export-btn">Export JSON</button>
-    <button id="delete-board">Delete board</button>
+<body data-theme="purple">
+<header class="global-bar">
+  <div class="global-left">
+    <a class="brand" href="/" id="brand-link" aria-label="NotTrello Home">
+      <span class="brand-icon" id="brand-icon"></span>
+      <span>NotTrello</span>
+    </a>
+    <button type="button" id="boards-btn" class="gb-btn">
+      <span id="boards-btn-label">Boards</span>
+      <span class="gb-chevron" id="boards-btn-icon"></span>
+    </button>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon" id="search-icon"></span>
+    <input id="search" type="search" placeholder="Search cards..." autocomplete="off">
+    <button type="button" id="search-clear" class="icon-btn" aria-label="Clear search" hidden></button>
+    <button type="button" id="filter-btn" class="gb-btn filter-btn">
+      <span id="filter-btn-icon"></span>
+      <span>Filter</span>
+      <span id="filter-badge" class="pill-count" hidden>0</span>
+    </button>
+  </div>
+  <div class="global-right">
+    <button type="button" id="create-btn" class="btn-primary">
+      <span id="create-btn-icon"></span>
+      <span>Create</span>
+    </button>
   </div>
 </header>
-<div id="toast" class="toast" hidden></div>
+
+<div class="board-bar">
+  <div class="board-bar-left">
+    <h1 id="board-name" contenteditable="true" spellcheck="false"></h1>
+    <div id="active-filters" class="active-filters" hidden></div>
+  </div>
+  <div class="board-bar-right">
+    <button type="button" id="theme-btn" class="bb-btn">
+      <span id="theme-btn-icon"></span>
+      <span>Theme</span>
+    </button>
+    <button type="button" id="archive-btn" class="bb-btn">
+      <span id="archive-btn-icon"></span>
+      <span>Archive</span>
+      <span id="archive-badge" class="pill-count" hidden>0</span>
+    </button>
+    <button type="button" id="board-menu-btn" class="bb-btn icon-only" aria-label="Board menu"></button>
+  </div>
+</div>
+
 <main id="board" class="board"></main>
 
-<dialog id="card-dialog">
-  <form method="dialog" class="card-form">
-    <div class="dialog-head">
-      <textarea id="card-title" rows="1" spellcheck="false"></textarea>
-      <button value="close" class="icon" aria-label="Close">&times;</button>
-    </div>
-    <p class="muted">in list <span id="card-list-name"></span></p>
-    <section>
-      <div class="section-head"><h3>Description</h3><button type="button" id="desc-toggle">Edit</button></div>
-      <div id="desc-view" class="desc-view"></div>
-      <textarea id="desc-edit" rows="10" hidden></textarea>
-    </section>
-    <section id="attachments-section">
-      <div class="section-head">
-        <h3>Attachments <span id="att-count" class="count"></span></h3>
-        <label class="btn-light">Upload<input id="att-input" type="file" multiple hidden></label>
-      </div>
-      <div id="attachments" class="attachments"></div>
-      <p class="muted hint">Drop files here or paste an image to attach it.</p>
-    </section>
-    <section>
-      <div class="section-head"><h3>Checklists</h3><button type="button" id="add-checklist">Add checklist</button></div>
-      <div id="checklists"></div>
-    </section>
-    <div class="dialog-foot">
-      <button type="button" id="delete-card" class="danger">Delete ticket</button>
-    </div>
-  </form>
-</dialog>
+<aside id="archive-drawer" class="drawer" hidden></aside>
+<div id="card-modal-backdrop" class="modal-backdrop" hidden></div>
+<div id="viewer-backdrop" class="viewer-backdrop" hidden></div>
+<div id="popover-root"></div>
+<div id="toast" class="toast" hidden></div>
 
-<dialog id="viewer">
-  <form method="dialog"><button class="icon close-viewer" aria-label="Close">&times;</button></form>
-  <img id="viewer-img" alt="">
-  <p id="viewer-name"></p>
-</dialog>
-
-<script src="app.js"></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>

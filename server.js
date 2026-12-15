@@ -3,7 +3,7 @@ import { createReadStream, existsSync, statSync, mkdirSync, unlinkSync, writeFil
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { timingSafeEqual } from "node:crypto";
-import { openDb, repo, newId, ATTACHMENTS_DIR } from "./db/index.js";
+import { openDb, repo, newId, ATTACHMENTS_DIR, BOARD_THEMES } from "./db/index.js";
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "public");
 const PORT = Number(process.env.PORT || 3000);
@@ -11,6 +11,8 @@ const HOST = process.env.HOST || "127.0.0.1";
 const MAX_UPLOAD = 25 * 1024 * 1024;
 const INLINE_TYPES = new Set(["image/png", "image/jpeg", "image/gif", "image/webp", "application/pdf", "text/plain"]);
 const STATIC_TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}/;
 
 const AUTH_USER = process.env.AUTH_USER || "admin";
 const AUTH_PASSWORD = process.env.AUTH_PASSWORD || "";
@@ -34,6 +36,14 @@ const need = (cond, status = 404, msg = "Not found") => { if (!cond) throw new H
 const text = (v, field) => {
   need(typeof v === "string" && v.trim(), 400, `${field} is required`);
   return v.trim();
+};
+const validTheme = (theme) => {
+  need(typeof theme === "string" && BOARD_THEMES.includes(theme), 400, "Invalid theme");
+  return theme;
+};
+const validColor = (color) => {
+  need(typeof color === "string" && HEX_COLOR.test(color.trim()), 400, "Invalid color");
+  return color.trim().toLowerCase();
 };
 
 function send(res, status, body) {
@@ -73,13 +83,18 @@ const route = (method, pattern, handler) => {
 
 route("GET", "/api/boards", () => [200, r.listBoards()]);
 route("POST", "/api/boards", async ({ req }) => {
-  const { name } = await json(req);
-  return [201, r.getBoard(r.createBoard(text(name, "name")))];
+  const body = await json(req);
+  const name = text(body.name, "name");
+  const theme = body.theme !== undefined ? validTheme(body.theme) : "purple";
+  return [201, r.getBoard(r.createBoard(name, theme))];
 });
 route("GET", "/api/boards/:id", ({ p }) => { const b = r.getBoard(p.id); need(b); return b; });
 route("PATCH", "/api/boards/:id", async ({ req, p }) => {
-  const { name } = await json(req);
-  need(r.renameBoard(p.id, text(name, "name")));
+  const body = await json(req);
+  const fields = {};
+  if (body.name !== undefined) fields.name = text(body.name, "name");
+  if (body.theme !== undefined) fields.theme = validTheme(body.theme);
+  need(r.updateBoard(p.id, fields));
   return r.getBoard(p.id);
 });
 route("DELETE", "/api/boards/:id", ({ p }) => {
@@ -97,7 +112,11 @@ route("POST", "/api/boards/:id/lists", async ({ req, p }) => {
 route("PATCH", "/api/lists/:id", async ({ req, p }) => {
   const body = await json(req);
   need(r.boardOfList(p.id));
-  if (body.name !== undefined) r.renameList(p.id, text(body.name, "name"));
+  const fields = {};
+  if (body.name !== undefined) fields.name = text(body.name, "name");
+  if (body.collapsed !== undefined) fields.collapsed = Boolean(body.collapsed);
+  if (body.archived !== undefined) fields.archived = Boolean(body.archived);
+  if (Object.keys(fields).length) r.updateList(p.id, fields);
   if (body.position !== undefined) r.moveList(p.id, Number(body.position));
   return { ok: true };
 });
@@ -113,12 +132,39 @@ route("POST", "/api/lists/:id/tickets", async ({ req, p }) => {
   need(r.boardOfList(p.id));
   return [201, { id: r.createTicket(p.id, text(title, "title"), typeof description === "string" ? description : "") }];
 });
+route("GET", "/api/tickets/:id", ({ p }) => {
+  const t = r.getTicket(p.id);
+  need(t);
+  return t;
+});
 route("PATCH", "/api/tickets/:id", async ({ req, p }) => {
   const body = await json(req);
   need(r.getTicket(p.id));
-  const title = body.title !== undefined ? text(body.title, "title") : undefined;
-  const description = typeof body.description === "string" ? body.description : undefined;
-  r.updateTicket(p.id, { title, description });
+  const fields = {};
+  if (body.title !== undefined) fields.title = text(body.title, "title");
+  if (typeof body.description === "string") fields.description = body.description;
+  if (body.completed !== undefined) fields.completed = Boolean(body.completed);
+  if (body.archived !== undefined) fields.archived = Boolean(body.archived);
+  if (Object.hasOwn(body, "due_date")) {
+    if (body.due_date === null || body.due_date === "") fields.due_date = null;
+    else {
+      need(typeof body.due_date === "string" && ISO_DATE.test(body.due_date.trim()), 400, "Invalid due_date");
+      fields.due_date = body.due_date.trim();
+    }
+  }
+  if (Object.hasOwn(body, "cover_attachment_id")) {
+    if (body.cover_attachment_id === null) fields.cover_attachment_id = null;
+    else {
+      const att = r.getAttachment(body.cover_attachment_id);
+      need(att && att.ticket_id === p.id, 400, "Invalid cover_attachment_id");
+      fields.cover_attachment_id = att.id;
+    }
+  }
+  if (Object.hasOwn(body, "cover_color")) {
+    if (body.cover_color === null || body.cover_color === "") fields.cover_color = null;
+    else fields.cover_color = validColor(body.cover_color);
+  }
+  if (Object.keys(fields).length) r.updateTicket(p.id, fields);
   if (body.list_id !== undefined || body.position !== undefined) {
     const listId = body.list_id ?? r.getTicket(p.id).list_id;
     need(r.moveTicket(p.id, listId, body.position == null ? undefined : Number(body.position)), 400, "Unknown list");
@@ -194,8 +240,61 @@ route("DELETE", "/api/attachments/:id", ({ p }) => {
   return [204];
 });
 
+route("POST", "/api/tickets/:id/comments", async ({ req, p }) => {
+  need(r.getTicket(p.id));
+  const body = await json(req);
+  return [201, r.createComment(p.id, text(body.body, "body"))];
+});
+route("PATCH", "/api/comments/:id", async ({ req, p }) => {
+  const body = await json(req);
+  const updated = r.updateComment(p.id, text(body.body, "body"));
+  need(updated);
+  return updated;
+});
+route("DELETE", "/api/comments/:id", ({ p }) => {
+  need(r.deleteComment(p.id));
+  return [204];
+});
+
+route("POST", "/api/boards/:id/labels", async ({ req, p }) => {
+  need(r.getBoard(p.id));
+  const body = await json(req);
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const color = validColor(body.color);
+  return [201, r.createLabel(p.id, name, color)];
+});
+route("PATCH", "/api/labels/:id", async ({ req, p }) => {
+  const body = await json(req);
+  const fields = {};
+  if (body.name !== undefined) {
+    need(typeof body.name === "string", 400, "Invalid name");
+    fields.name = body.name.trim();
+  }
+  if (body.color !== undefined) fields.color = validColor(body.color);
+  const updated = r.updateLabel(p.id, fields);
+  need(updated);
+  return updated;
+});
+route("DELETE", "/api/labels/:id", ({ p }) => {
+  need(r.deleteLabel(p.id));
+  return [204];
+});
+route("PUT", "/api/tickets/:id/labels/:labelId", ({ p }) => {
+  need(r.addTicketLabel(p.id, p.labelId));
+  return { ok: true };
+});
+route("DELETE", "/api/tickets/:id/labels/:labelId", ({ p }) => {
+  need(r.getTicket(p.id));
+  r.removeTicketLabel(p.id, p.labelId);
+  return [204];
+});
+
+function isSpaRoute(pathname) {
+  return pathname === "/" || /^\/b\/[^/]+(\/c\/[^/]+)?\/?$/.test(pathname) || /^\/c\/[^/]+\/?$/.test(pathname);
+}
+
 function serveStatic(url, res) {
-  const rel = url.pathname === "/" ? "index.html" : decodeURIComponent(url.pathname.slice(1));
+  const rel = isSpaRoute(url.pathname) ? "index.html" : decodeURIComponent(url.pathname.slice(1));
   const abs = path.resolve(PUBLIC_DIR, rel);
   if (!abs.startsWith(PUBLIC_DIR + path.sep) || !existsSync(abs) || !statSync(abs).isFile()) return send(res, 404, { error: "Not found" });
   res.writeHead(200, { "Content-Type": STATIC_TYPES[path.extname(abs)] || "application/octet-stream", "Cache-Control": "no-cache" });
